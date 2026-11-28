@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4b0716"/><stop offset=".52" stop-color="#9f1730"/><stop offset="1" stop-color="#4b0716"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b8"/><stop offset=".5" stop-color="#d7a94b"/><stop offset="1" stop-color="#fff0b8"/></linearGradient></defs>
+<rect width="1200" height="700" rx="28" fill="url(#bg)"/><rect x="24" y="24" width="1152" height="652" rx="20" fill="none" stroke="url(#gold)" stroke-width="5"/><rect x="42" y="42" width="1116" height="616" rx="14" fill="none" stroke="#e8c879" stroke-width="1.5" opacity=".7"/>
+<g fill="none" stroke="url(#gold)" stroke-width="3" opacity=".9"><path d="M90 160 Q190 55 290 160 Q190 265 90 160Z"/><path d="M910 160 Q1010 55 1110 160 Q1010 265 910 160Z"/><circle cx="190" cy="160" r="22"/><circle cx="1010" cy="160" r="22"/></g>
+<text x="600" y="145" text-anchor="middle" fill="#ffe8ad" font-size="34" font-family="Noto Sans Devanagari, sans-serif">शुभारंभ • विश्वास • रिश्तों की नई शुरुआत</text>
+<text x="600" y="300" text-anchor="middle" fill="url(#gold)" font-size="82" font-weight="bold" font-family="Noto Sans Devanagari, sans-serif">राइन रिश्ता मिलन</text>
+<path d="M230 345 H970" stroke="url(#gold)" stroke-width="3"/>
+<text x="600" y="420" text-anchor="middle" fill="#fff8eb" font-size="42" font-family="Noto Sans Devanagari, sans-serif">विवाह एवं रिश्ता परिचय</text>
+<text x="600" y="485" text-anchor="middle" fill="#ffe8ad" font-size="29" font-family="Noto Sans Devanagari, sans-serif">आपका खैर-मकदम है • आपका स्वागत है</text>
+<rect x="340" y="535" width="520" height="82" rx="41" fill="url(#gold)"/>
+<text x="600" y="590" text-anchor="middle" fill="#581020" font-size="38" font-weight="bold" font-family="Arial, sans-serif">9305209636</text>
+</svg>
