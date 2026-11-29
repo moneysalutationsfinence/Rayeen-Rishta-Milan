@@ -1,0 +1,24 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Panel | राइन रिश्ता मिलन</title><style>
+:root{--wine:#70245f;--pink:#d83b73;--gold:#f2bd55;--bg:#fff7fb;--ink:#302033}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Devanagari",sans-serif;background:linear-gradient(135deg,#fff7fb,#fff8e9);color:var(--ink)}
+header{background:linear-gradient(115deg,#4a1b62,#8e286d,#d74678);color:white;text-align:center;padding:22px 12px}
+header h1{margin:0;font-size:clamp(25px,5vw,38px)}header p{margin:6px 0 0}
+main{width:min(960px,calc(100% - 24px));margin:24px auto}
+.panel{background:white;border:1px solid #f0d5e3;border-radius:18px;padding:22px;box-shadow:0 10px 28px #75264e12;margin:16px 0}
+h2{color:var(--wine);margin-top:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+label{display:block;font-weight:700;margin:7px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid #d9c8d5;border-radius:10px;font:inherit;background:#fff}
+textarea{min-height:90px}.btn{display:inline-block;border:0;border-radius:28px;padding:12px 20px;background:linear-gradient(110deg,#70245f,#c02f75);color:white;font:inherit;font-weight:800;text-decoration:none;cursor:pointer;margin:8px 6px 0 0}
+.btn.alt{background:#f7e5bd;color:#5d1420}.msg{padding:12px;border-radius:10px;background:#fff5e5;margin-top:12px;line-height:1.5}.card{border:1px solid #f0d5e3;border-radius:14px;padding:14px;margin:10px 0;background:#fffafd}
+.card img{width:100px;height:120px;object-fit:cover;border-radius:10px;float:right;margin-left:12px}.muted{color:#766779;font-size:14px}.hide{display:none}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.panel{padding:16px}}
+</style></head><body><header><h1>राइन रिश्ता मिलन</h1><p>Secure Admin Panel</p></header><main><section class="panel"><button id="logout" class="btn alt" style="float:right">Logout</button><h2>सदस्य प्रोफाइल मैनेजमेंट</h2><p class="muted">Pending प्रोफाइल जाँचें। Approve करने पर केवल सीमित जानकारी सदस्य Match पेज पर दिखाई जाएगी।</p><div id="list">लोड हो रहा है...</div></section></main><script type="module">
+import {auth,db} from './firebase-config.js';
+import {onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import {doc,getDoc,collection,getDocs,setDoc,updateDoc,deleteDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+const $=id=>document.getElementById(id);$('logout').onclick=()=>signOut(auth).then(()=>location.href='login.html');
+onAuthStateChanged(auth,async u=>{if(!u){location.href='login.html';return}const a=await getDoc(doc(db,'admins',u.uid));if(!a.exists()){alert('आप Admin नहीं हैं।');await signOut(auth);location.href='login.html';return}load()});
+async function load(){try{const s=await getDocs(collection(db,'profiles'));$('list').innerHTML='';s.forEach(d=>{const p=d.data(),el=document.createElement('div');el.className='card';el.innerHTML=(p.photoData?'<img src="'+p.photoData+'" alt="Photo">':'')+'<b>'+esc(p.name)+'</b><p>'+esc(String(p.age))+' वर्ष · '+esc(p.gender)+' · '+esc(p.city)+'</p><p>फोन: '+esc(p.phone)+' · ईमेल: '+esc(p.email)+'</p><p>शिक्षा: '+esc(p.education)+' · पेशा: '+esc(p.occupation)+'</p><p>स्थिति: <b>'+esc(p.status)+'</b></p><button class="btn" data-act="approve">Approve</button><button class="btn alt" data-act="pending">Pending</button><button class="btn alt" data-act="delete">Delete</button><div style="clear:both"></div>';
+el.querySelector('[data-act=approve]').onclick=()=>approve(d.id,p);el.querySelector('[data-act=pending]').onclick=async()=>{await updateDoc(doc(db,'profiles',d.id),{status:'pending',updatedAt:serverTimestamp()});await deleteDoc(doc(db,'publicProfiles',d.id));load()};el.querySelector('[data-act=delete]').onclick=async()=>{if(confirm('इस सदस्य की प्रोफाइल हटाएँ?')){await deleteDoc(doc(db,'profiles',d.id));await deleteDoc(doc(db,'publicProfiles',d.id));load()}};$('list').append(el)})}catch(e){$('list').textContent='लोड नहीं हुआ: '+e.message}}
+async function approve(uid,p){try{await updateDoc(doc(db,'profiles',uid),{status:'approved',updatedAt:serverTimestamp()});const pub={uid,name:p.name,gender:p.gender,age:p.age,city:p.city,education:p.education,occupation:p.occupation,maritalStatus:p.maritalStatus,photoData:p.photoData,status:'approved'};await setDoc(doc(db,'publicProfiles',uid),pub);alert('प्रोफाइल मंजूर हो गई।');load()}catch(e){alert('Approve नहीं हुआ: '+e.message)}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+</script></body></html>
