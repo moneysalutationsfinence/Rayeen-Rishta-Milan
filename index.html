@@ -174,36 +174,10 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f4c5da;border-color:#
 </footer>
 <script>
 const WA_NUMBER = "919305209636";
-const photoInput=document.getElementById("rphoto");
-if(photoInput){
- photoInput.addEventListener("change",function(){
-  const f=this.files&&this.files[0],preview=document.getElementById("photoPreview");
-  if(!f){preview.style.display="none";return;}
-  if(!["image/jpeg","image/png","image/webp"].includes(f.type)||f.size>5*1024*1024){alert("कृपया JPG, PNG या WEBP फोटो 5 MB से कम चुनें।");this.value="";preview.style.display="none";return;}
-  preview.src=URL.createObjectURL(f);preview.style.display="block";
- });
-}
 function sendWhatsApp(message){window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener");}
 document.getElementById("searchForm").addEventListener("submit",function(e){
  e.preventDefault();
  const msg="Namaste, mujhe rishta profile search karni hai.\nLooking for: "+document.getElementById("slooking").value+"\nReligion/Community: "+(document.getElementById("sreligion").value||"Not specified")+"\nCity: "+document.getElementById("scity").value+"\nAge range: "+document.getElementById("sage").value;
- sendWhatsApp(msg);
-});
-document.getElementById("registerForm").addEventListener("submit",function(e){
- e.preventDefault();
- if(document.getElementById("rreligion").value!=="Muslim"){alert("फिलहाल केवल मुस्लिम बायोडाटा का रजिस्ट्रेशन स्वीकार है।");return;}
- const dob=new Date(document.getElementById("rage").value+"T00:00:00");
- const today=new Date();let age=today.getFullYear()-dob.getFullYear();
- const md=today.getMonth()-dob.getMonth();if(md<0||(md===0&&today.getDate()<dob.getDate()))age--;
- if(!Number.isFinite(age)||age<18){alert("रजिस्ट्रेशन के लिए उम्र 18 वर्ष या उससे अधिक होनी चाहिए।");return;}
- const photo=document.getElementById("rphoto").files[0];
- if(!photo||photo.size>5*1024*1024){alert("कृपया 5 MB से कम की फोटो चुनें।");return;}
- const ids=["rname","rgender","rage","rheight","rreligion","rmarital","rcity","rstate","reducation","rwork","rincome","rfather","rmother","rsiblings","rfamily","partnerage","partnercity","rabout","rphone","rcontact"];
- const labels=["नाम","रिश्ता किसके लिए","जन्म तिथि","कद","धर्म/समुदाय","वैवाहिक स्थिति","शहर","राज्य","शिक्षा","पेशा","आय","पिता","माता","भाई-बहन","परिवार","पसंदीदा उम्र","पसंदीदा शहर","परिचय","मोबाइल","अतिरिक्त संपर्क"];
- let msg="राइन रिश्ता मिलन - बायोडाटा अनुरोध\n";
- ids.forEach((id,i)=>{const el=document.getElementById(id);if(el&&el.value.trim())msg+=labels[i]+": "+el.value.trim()+"\n";});
- msg+="फोटो चुनी गई है: "+photo.name+" ("+(photo.size/1024/1024).toFixed(2)+" MB)\nकृपया मुझे फोटो भेजने के लिए कहें।";
- alert("WhatsApp खुलेगा। संदेश भेजने के बाद चैट में पेपर-क्लिप/Attach दबाकर चुनी हुई फोटो भी भेजें।");
  sendWhatsApp(msg);
 });
 </script>
