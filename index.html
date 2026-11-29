@@ -40,6 +40,7 @@ form{max-width:820px;margin:0 auto}.formgrid{display:grid;grid-template-columns:
 </nav>
 <main class="container">
   <section class="hero">
+    <img class="poster-banner" src="assets/poster.svg" alt="राइन रिश्ता मिलन का स्वागत पोस्टर">
     <div class="eyebrow">Trusted Matrimonial Services</div>
     <h2>सही जीवनसाथी की तलाश<br>अब हुई आसान...</h2>
     <p>सिर्फ एक रिश्ता नहीं, साथ निभाने का वादा...<br>आपके परिवार के लिए सम्मानजनक और भरोसेमंद रिश्ता परिचय सेवा।</p>
@@ -190,6 +191,7 @@ document.getElementById("searchForm").addEventListener("submit",function(e){
 });
 document.getElementById("registerForm").addEventListener("submit",function(e){
  e.preventDefault();
+ if(document.getElementById("rreligion").value!=="Muslim"){alert("फिलहाल केवल मुस्लिम बायोडाटा का रजिस्ट्रेशन स्वीकार है।");return;}
  const dob=new Date(document.getElementById("rage").value+"T00:00:00");
  const today=new Date();let age=today.getFullYear()-dob.getFullYear();
  const md=today.getMonth()-dob.getMonth();if(md<0||(md===0&&today.getDate()<dob.getDate()))age--;
