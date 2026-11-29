@@ -75,7 +75,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f4c5da;border-color:#
   </div>
 </header>
 <nav aria-label="मुख्य मेन्यू">
-  <a href="#home">Home</a><a href="#about">About Us</a><a href="#services">Our Services⌄</a><a href="#register">Register</a><a href="#search">Search Profile</a><a href="#stories">Success Stories</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="#member-login">Member Login</a>
+  <a href="#home">Home</a><a href="#about">About Us</a><a href="#services">Our Services⌄</a><a href="register.html">Register</a><a href="#search">Search Profile</a><a href="#stories">Success Stories</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="login.html">Member Login</a>
 </nav>
 <main class="container">
   <section class="hero">
@@ -83,7 +83,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f4c5da;border-color:#
     <div class="eyebrow">Trusted Matrimonial Services</div>
     <h2>सही जीवनसाथी की तलाश<br>अब हुई आसान...</h2>
     <p>सिर्फ एक रिश्ता नहीं, साथ निभाने का वादा...<br>आपके परिवार के लिए सम्मानजनक और भरोसेमंद रिश्ता परिचय सेवा।</p>
-    <div class="actions"><a class="btn primary" href="#register">Register Now &gt;</a><a class="btn secondary" href="tel:+919305209636">Call Now · 9305209636</a></div>
+    <div class="actions"><a class="btn primary" href="register.html">Register Now &gt;</a><a class="btn secondary" href="tel:+919305209636">Call Now · 9305209636</a></div>
   </section>
   <div class="trust">
     <div><span>✓</span>Verified Profiles*</div><div><span>♥</span>Trusted Service</div><div><span>🔒</span>Safe &amp; Secure</div><div><span>🤝</span>Personalized Match</div><div><span>👨‍👩‍👧</span>Family Support</div>
@@ -130,54 +130,15 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f4c5da;border-color:#
     </div>
   </section>
   <section class="panel" id="register">
-    <h2 class="section-title">रंगीन बायोडाटा रजिस्ट्रेशन फॉर्म</h2>
-    <p class="lead">अपनी जानकारी भरें और पासपोर्ट साइज फोटो चुनें। हमारी टीम आपसे संपर्क करेगी।</p>
-    <form id="registerForm">
-      <h3 style="color:var(--wine)">1. व्यक्तिगत जानकारी</h3>
-      <div class="formgrid">
-        <div class="field"><label for="rname">पूरा नाम *</label><input id="rname" required maxlength="80" placeholder="पूरा नाम"></div>
-        <div class="field"><label for="rgender">रिश्ता किसके लिए? *</label><select id="rgender" required><option value="">चुनें</option><option>दूल्हा</option><option>दुल्हन</option></select></div>
-        <div class="field"><label for="rage">जन्म तिथि *</label><input id="rage" type="date" required></div>
-        <div class="field"><label for="rheight">कद</label><input id="rheight" placeholder="जैसे 5 फीट 6 इंच"></div>
-        <div class="field"><label for="rreligion">धर्म *</label><select id="rreligion" required><option value="Muslim" selected>Muslim (मुस्लिम)</option></select><span class="hint">इस विवाह ब्यूरो में फिलहाल केवल मुस्लिम बायोडाटा स्वीकार किए जाते हैं।</span></div>
-        <div class="field"><label for="rmarital">वैवाहिक स्थिति *</label><select id="rmarital" required><option value="">चुनें</option><option>अविवाहित</option><option>तलाकशुदा</option><option>विधवा / विधुर</option></select></div>
-        <div class="field"><label for="rcity">शहर *</label><input id="rcity" required placeholder="शहर"></div>
-        <div class="field"><label for="rstate">राज्य</label><input id="rstate" value="उत्तर प्रदेश"></div>
-      </div>
-      <h3 style="color:var(--wine);margin-top:24px">2. शिक्षा और काम</h3>
-      <div class="formgrid">
-        <div class="field"><label for="reducation">शिक्षा</label><input id="reducation" placeholder="शैक्षिक योग्यता"></div>
-        <div class="field"><label for="rwork">पेशा / नौकरी</label><input id="rwork" placeholder="काम या व्यवसाय"></div>
-        <div class="field"><label for="rincome">आय (वैकल्पिक)</label><input id="rincome" placeholder="यदि बताना चाहें"></div>
-      </div>
-      <h3 style="color:var(--wine);margin-top:24px">3. परिवार की जानकारी</h3>
-      <div class="formgrid">
-        <div class="field"><label for="rfather">पिता का नाम</label><input id="rfather" placeholder="पिता का नाम"></div>
-        <div class="field"><label for="rmother">माता का नाम</label><input id="rmother" placeholder="माता का नाम"></div>
-        <div class="field"><label for="rsiblings">भाई-बहन</label><input id="rsiblings" placeholder="संख्या / जानकारी"></div>
-        <div class="field"><label for="rfamily">परिवार का परिचय</label><input id="rfamily" placeholder="संक्षिप्त जानकारी"></div>
-      </div>
-      <h3 style="color:var(--wine);margin-top:24px">4. जीवनसाथी के लिए पसंद</h3>
-      <div class="formgrid">
-        <div class="field"><label for="partnerage">पसंदीदा उम्र सीमा</label><input id="partnerage" placeholder="जैसे 25 से 30 वर्ष"></div>
-        <div class="field"><label for="partnercity">पसंदीदा शहर / राज्य</label><input id="partnercity" placeholder="वैकल्पिक"></div>
-        <div class="field full"><label for="rabout">अपने बारे में / अतिरिक्त जानकारी</label><textarea id="rabout" maxlength="800" placeholder="अपने स्वभाव, रुचि और अन्य जानकारी लिखें"></textarea></div>
-      </div>
-      <h3 style="color:var(--wine);margin-top:24px">5. फोटो और संपर्क</h3>
-      <div class="formgrid">
-        <div class="field full"><label for="rphoto">अपनी पासपोर्ट साइज फोटो अपलोड करें *</label><div class="photo-upload"><div class="photo-icon">📷</div><strong>अपनी साफ़ फोटो यहाँ चुनें</strong><span class="hint">JPG, PNG या WEBP · अधिकतम 5 MB</span><input id="rphoto" type="file" accept="image/jpeg,image/png,image/webp" required><div class="photo-preview-wrap" id="photoPreviewWrap"><img id="photoPreview" alt="आपकी चुनी हुई फोटो"><strong id="photoFileName"></strong></div></div></div>
-        <div class="field"><label for="rphone">मोबाइल नंबर *</label><input id="rphone" type="tel" inputmode="numeric" pattern="[0-9]{10}" required placeholder="10 अंकों का मोबाइल नंबर"></div>
-        <div class="field full"><label for="rcontact">परिवार का वैकल्पिक संपर्क / टिप्पणी</label><input id="rcontact" placeholder="वैकल्पिक"></div>
-      </div>
-      <label class="consent"><input id="rconsent" type="checkbox" required><span>मैं पुष्टि करता/करती हूँ कि मेरी उम्र 18 वर्ष या अधिक है और मैं अपनी जानकारी तथा फोटो इस विवाह परिचय अनुरोध के लिए राइन रिश्ता मिलन को WhatsApp पर भेजने और सुरक्षित रूप से रखने की सहमति देता/देती हूँ। *</span></label>
-      <div class="form-actions"><button class="btn whatsapp" type="submit">बायोडाटा WhatsApp पर भेजें</button></div>
-    </form>
-    <p class="notice">फिलहाल केवल मुस्लिम बायोडाटा का फ़ॉर्म WhatsApp संदेश तैयार करेगा। फोटो WhatsApp चैट में आपको खुद अटैच करके भेजनी होगी। Admin Panel में सुरक्षित सेव करने के लिए Firebase Database, Photo Storage और Admin Login की सुरक्षित सेटिंग अगला चरण है; उसके जुड़ने से पहले डेटा वेबसाइट पर सेव नहीं होगा।</p>
+    <h2 class="section-title">Member Registration &amp; Login</h2>
+    <p class="lead">अब अपनी प्रोफाइल, फोटो और जीवनसाथी की पसंद सुरक्षित सदस्य पोर्टल पर दर्ज करें। आपकी प्रोफाइल Admin की मंजूरी के बाद ही सीमित जानकारी के साथ मैचिंग में दिखाई जाएगी।</p>
+    <div class="actions"><a class="btn primary" href="register.html">नया सदस्य रजिस्ट्रेशन</a><a class="btn secondary" href="login.html">Member / Admin Login</a></div>
+    <p class="notice">मोबाइल नंबर, ईमेल और पूरा बायोडाटा निजी रहेगा। अन्य लॉगिन सदस्य केवल Admin द्वारा मंजूर सीमित प्रोफाइल देख सकेंगे।</p>
   </section>
   <section class="panel" id="member-login">
     <h2 class="section-title">Member Login</h2>
-    <p class="lead">सदस्य लॉगिन और निजी प्रोफ़ाइल देखने की सुविधा सुरक्षित सदस्य डेटाबेस तथा सत्यापित अकाउंट से जोड़ी जानी है।</p>
-    <div class="actions"><a class="btn primary" href="https://wa.me/919305209636?text=Namaste%2C%20mujhe%20Rayeen%20Rishta%20Milan%20member%20login%20ke%20liye%20madad%20chahiye." target="_blank" rel="noopener">Login Help – WhatsApp</a></div>
+    <p class="lead">सुरक्षित Member Login से अपनी प्रोफाइल और मंजूर रिश्ते देखें।</p>
+    <div class="actions"><a class="btn primary" href="login.html">Member Login</a></div>
   </section>
   <section class="panel" id="stories">
     <h2 class="section-title">Our Happy Clients</h2>
@@ -189,7 +150,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f4c5da;border-color:#
     <details><summary>रजिस्ट्रेशन कैसे करें?</summary><p>Register फ़ॉर्म भरें और WhatsApp पर भेजें। हमारी टीम आपसे संपर्क करेगी।</p></details>
     <details><summary>क्या रजिस्ट्रेशन के लिए कोई उम्र सीमा है?</summary><p>इस सेवा में केवल 18 वर्ष या उससे अधिक आयु के वयस्कों के विवाह-परिचय अनुरोध स्वीकार किए जाते हैं।</p></details>
     <details><summary>क्या मेरी प्रोफ़ाइल सार्वजनिक होगी?</summary><p>आपकी स्पष्ट सहमति के बिना आपकी प्रोफ़ाइल सार्वजनिक या अन्य परिवारों के साथ साझा नहीं की जानी चाहिए।</p></details>
-    <details><summary>क्या वेबसाइट पर अभी प्रोफ़ाइल सर्च उपलब्ध है?</summary><p>फिलहाल सर्च फ़ॉर्म आपकी पसंद WhatsApp पर भेजता है। लाइव प्रोफ़ाइल सर्च के लिए सुरक्षित डेटाबेस और एडमिन व्यवस्था जोड़नी होगी।</p></details>
+    <details><summary>क्या वेबसाइट पर अभी प्रोफ़ाइल सर्च उपलब्ध है?</summary><p>सदस्य लॉगिन के बाद केवल मंजूर प्रोफाइल की सीमित जानकारी और मैचिंग उपलब्ध होगी।</p></details>
     <details><summary>संपर्क कैसे करें?</summary><p>9305209636 पर कॉल करें या 9305209636 पर WhatsApp करें।</p></details>
   </section>
   <section class="panel" id="contact">
