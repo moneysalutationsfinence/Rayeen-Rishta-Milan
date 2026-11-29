@@ -7,6 +7,11 @@ service cloud.firestore {
       return signedIn() &&
         exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
+    function isApprovedMember() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/profiles/$(request.auth.uid))
+        && get(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.status == 'approved';
+    }
 
     // Admin records are created manually by the project owner in Firebase Console.
     match /admins/{uid} {
@@ -33,7 +38,7 @@ service cloud.firestore {
     // Limited profile cards: signed-in members see only approved profiles.
     // Do not put phone, email, address, or private biodata in this collection.
     match /publicProfiles/{uid} {
-      allow get, list: if signedIn() && resource.data.status == 'approved';
+      allow get, list: if (isAdmin() || isApprovedMember()) && resource.data.status == 'approved';
       allow create, update, delete: if isAdmin();
     }
 
