@@ -1,12 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4b0716"/><stop offset=".52" stop-color="#9f1730"/><stop offset="1" stop-color="#4b0716"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b8"/><stop offset=".5" stop-color="#d7a94b"/><stop offset="1" stop-color="#fff0b8"/></linearGradient></defs>
-<rect width="1200" height="700" rx="28" fill="url(#bg)"/><rect x="24" y="24" width="1152" height="652" rx="20" fill="none" stroke="url(#gold)" stroke-width="5"/><rect x="42" y="42" width="1116" height="616" rx="14" fill="none" stroke="#e8c879" stroke-width="1.5" opacity=".7"/>
-<g fill="none" stroke="url(#gold)" stroke-width="3" opacity=".9"><path d="M90 160 Q190 55 290 160 Q190 265 90 160Z"/><path d="M910 160 Q1010 55 1110 160 Q1010 265 910 160Z"/><circle cx="190" cy="160" r="22"/><circle cx="1010" cy="160" r="22"/></g>
-<text x="600" y="145" text-anchor="middle" fill="#ffe8ad" font-size="34" font-family="Noto Sans Devanagari, sans-serif">शुभारंभ • विश्वास • रिश्तों की नई शुरुआत</text>
-<text x="600" y="300" text-anchor="middle" fill="url(#gold)" font-size="82" font-weight="bold" font-family="Noto Sans Devanagari, sans-serif">राइन रिश्ता मिलन</text>
-<path d="M230 345 H970" stroke="url(#gold)" stroke-width="3"/>
-<text x="600" y="420" text-anchor="middle" fill="#fff8eb" font-size="42" font-family="Noto Sans Devanagari, sans-serif">विवाह एवं रिश्ता परिचय</text>
-<text x="600" y="485" text-anchor="middle" fill="#ffe8ad" font-size="29" font-family="Noto Sans Devanagari, sans-serif">आपका खैर-मकदम है • आपका स्वागत है</text>
-<rect x="340" y="535" width="520" height="82" rx="41" fill="url(#gold)"/>
-<text x="600" y="590" text-anchor="middle" fill="#581020" font-size="38" font-weight="bold" font-family="Arial, sans-serif">9305209636</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071d55"/><stop offset=".48" stop-color="#5a126e"/><stop offset="1" stop-color="#a10d40"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff3a6"/><stop offset=".5" stop-color="#f7bd35"/><stop offset="1" stop-color="#fff0a0"/></linearGradient>
+ <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff4e9b"/><stop offset="1" stop-color="#9b1c81"/></linearGradient>
+ <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00bfa6"/><stop offset="1" stop-color="#087b91"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#17082e" flood-opacity=".35"/></filter>
+</defs>
+<rect width="1200" height="900" rx="34" fill="url(#bg)"/>
+<rect x="22" y="22" width="1156" height="856" rx="26" fill="none" stroke="url(#gold)" stroke-width="7"/>
+<g fill="none" stroke="#ffe8a2" stroke-width="3" opacity=".75"><path d="M60 130 Q150 35 240 130 Q150 225 60 130Z"/><path d="M960 130 Q1050 35 1140 130 Q1050 225 960 130Z"/><circle cx="150" cy="130" r="19"/><circle cx="1050" cy="130" r="19"/></g>
+<text x="600" y="95" text-anchor="middle" fill="#fff0b4" font-size="30" font-family="sans-serif">☪  निकाह एक पाक और पवित्र रिश्ता है  ☪</text>
+<text x="600" y="205" text-anchor="middle" fill="url(#gold)" stroke="#5b1b20" stroke-width="2" paint-order="stroke" font-size="84" font-weight="bold" font-family="sans-serif">राइन रिश्ता मिलन</text>
+<rect x="180" y="235" width="840" height="68" rx="34" fill="url(#pink)" stroke="#ffe7a1" stroke-width="3" filter="url(#shadow)"/>
+<text x="600" y="280" text-anchor="middle" fill="white" font-size="36" font-weight="bold" font-family="sans-serif">मुस्लिम परिवारों के लिए मैरिज ब्यूरो</text>
+<text x="600" y="352" text-anchor="middle" fill="#fff4d6" font-size="34" font-weight="bold" font-family="sans-serif">सही रिश्ता • खुशहाल जिंदगी</text>
+<g filter="url(#shadow)">
+ <rect x="62" y="400" width="330" height="225" rx="24" fill="#fff9e9"/>
+ <rect x="435" y="400" width="330" height="225" rx="24" fill="url(#teal)"/>
+ <rect x="808" y="400" width="330" height="225" rx="24" fill="#fff9e9"/>
+</g>
+<text x="227" y="452" text-anchor="middle" fill="#7b1745" font-size="31" font-weight="bold" font-family="sans-serif">हमारी सेवाएँ</text>
+<g fill="#342047" font-size="25" font-family="sans-serif"><text x="92" y="505">✓ बायोडाटा रजिस्ट्रेशन</text><text x="92" y="550">✓ रिश्ता परिचय सहायता</text><text x="92" y="595">✓ परिवार से संपर्क</text></g>
+<text x="600" y="452" text-anchor="middle" fill="#fff5d8" font-size="31" font-weight="bold" font-family="sans-serif">रजिस्ट्रेशन कैसे करें?</text>
+<g fill="white" font-size="25" font-family="sans-serif"><text x="470" y="505">1. फॉर्म भरें</text><text x="470" y="550">2. फोटो चुनें</text><text x="470" y="595">3. WhatsApp पर भेजें</text></g>
+<text x="973" y="452" text-anchor="middle" fill="#7b1745" font-size="31" font-weight="bold" font-family="sans-serif">ज़रूरी जानकारी</text>
+<g fill="#342047" font-size="24" font-family="sans-serif"><text x="840" y="505">☪ केवल मुस्लिम</text><text x="840" y="550">18 वर्ष या अधिक</text><text x="840" y="595">गोपनीयता का ध्यान</text></g>
+<rect x="95" y="665" width="1010" height="82" rx="24" fill="url(#gold)" filter="url(#shadow)"/>
+<text x="600" y="718" text-anchor="middle" fill="#42102c" font-size="43" font-weight="bold" font-family="sans-serif">कॉल / WhatsApp: 9305209636</text>
+<rect x="95" y="770" width="1010" height="78" rx="20" fill="#fff9e9" opacity=".98"/>
+<text x="600" y="802" text-anchor="middle" fill="#72183f" font-size="22" font-weight="bold" font-family="sans-serif">United Apartment, Near Hilali Masjid, 5th Floor, Flat No. 502</text>
+<text x="600" y="832" text-anchor="middle" fill="#72183f" font-size="22" font-weight="bold" font-family="sans-serif">Ghassiyari Mandi, Aminabad, Lucknow, U.P. – 226001</text>
 </svg>
