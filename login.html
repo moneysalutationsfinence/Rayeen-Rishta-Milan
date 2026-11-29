@@ -1,0 +1,19 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Login | राइन रिश्ता मिलन</title><style>
+:root{--wine:#70245f;--pink:#d83b73;--gold:#f2bd55;--bg:#fff7fb;--ink:#302033}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Devanagari",sans-serif;background:linear-gradient(135deg,#fff7fb,#fff8e9);color:var(--ink)}
+header{background:linear-gradient(115deg,#4a1b62,#8e286d,#d74678);color:white;text-align:center;padding:22px 12px}
+header h1{margin:0;font-size:clamp(25px,5vw,38px)}header p{margin:6px 0 0}
+main{width:min(960px,calc(100% - 24px));margin:24px auto}
+.panel{background:white;border:1px solid #f0d5e3;border-radius:18px;padding:22px;box-shadow:0 10px 28px #75264e12;margin:16px 0}
+h2{color:var(--wine);margin-top:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+label{display:block;font-weight:700;margin:7px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid #d9c8d5;border-radius:10px;font:inherit;background:#fff}
+textarea{min-height:90px}.btn{display:inline-block;border:0;border-radius:28px;padding:12px 20px;background:linear-gradient(110deg,#70245f,#c02f75);color:white;font:inherit;font-weight:800;text-decoration:none;cursor:pointer;margin:8px 6px 0 0}
+.btn.alt{background:#f7e5bd;color:#5d1420}.msg{padding:12px;border-radius:10px;background:#fff5e5;margin-top:12px;line-height:1.5}.card{border:1px solid #f0d5e3;border-radius:14px;padding:14px;margin:10px 0;background:#fffafd}
+.card img{width:100px;height:120px;object-fit:cover;border-radius:10px;float:right;margin-left:12px}.muted{color:#766779;font-size:14px}.hide{display:none}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.panel{padding:16px}}
+</style></head><body><header><h1>राइन रिश्ता मिलन</h1><p>Member / Admin Login</p></header><main><section class="panel"><h2>ईमेल और पासवर्ड से Login</h2><form id="login"><label>ईमेल</label><input id="email" type="email" required><label>पासवर्ड</label><input id="password" type="password" required><button class="btn">Login</button><a class="btn alt" href="register.html">नया रजिस्ट्रेशन</a></form><div id="msg" class="msg hide"></div></section></main><script type="module">
+import {auth,db} from './firebase-config.js';
+import {signInWithEmailAndPassword} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import {doc,getDoc} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+const $=id=>document.getElementById(id);$('login').addEventListener('submit',async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;try{const c=await signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value);const a=await getDoc(doc(db,'admins',c.user.uid));location.href=a.exists()?'admin.html':'member.html'}catch(err){$('msg').textContent='Login नहीं हुआ: '+(err.code||err.message);$('msg').classList.remove('hide')}finally{b.disabled=false}});
+</script></body></html>
