@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    function isAdmin() {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // Admin records are created manually by the project owner in Firebase Console.
+    match /admins/{uid} {
+      allow get: if isOwner(uid);
+      allow list, create, update, delete: if false;
+    }
+
+    // Full/private profile: only its owner and admins may read it.
+    match /profiles/{uid} {
+      allow create: if isOwner(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.status == 'pending';
+      allow get: if isOwner(uid) || isAdmin();
+      allow list: if isAdmin();
+      allow update: if isAdmin() || (
+        isOwner(uid)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.status == 'pending'
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Limited profile cards: signed-in members see only approved profiles.
+    // Do not put phone, email, address, or private biodata in this collection.
+    match /publicProfiles/{uid} {
+      allow get, list: if signedIn() && resource.data.status == 'approved';
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Interest requests can be read by sender, recipient, or admin.
+    match /interests/{interestId} {
+      allow create: if signedIn()
+        && request.resource.data.senderId == request.auth.uid
+        && request.resource.data.receiverId is string
+        && request.resource.data.status == 'pending';
+      allow get, list: if isAdmin()
+        || (signedIn() && (
+          resource.data.senderId == request.auth.uid ||
+          resource.data.receiverId == request.auth.uid
+        ));
+      allow update: if isAdmin() || (
+        signedIn()
+        && resource.data.receiverId == request.auth.uid
+        && request.resource.data.senderId == resource.data.senderId
+        && request.resource.data.receiverId == resource.data.receiverId
+      );
+      allow delete: if isAdmin() || (
+        signedIn() && resource.data.senderId == request.auth.uid
+      );
+    }
+  }
+}
