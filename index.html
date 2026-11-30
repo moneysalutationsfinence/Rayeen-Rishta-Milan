@@ -125,6 +125,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f4c5da;border-color:#
         <div class="field"><label for="slooking">Looking For</label><select id="slooking" required><option value="">Select</option><option>Bride</option><option>Groom</option></select></div>
         <div class="field"><label for="sreligion">धर्म</label><select id="sreligion" required><option value="Muslim" selected>Muslim (मुस्लिम)</option></select></div>
         <div class="field"><label for="scity">City</label><input id="scity" placeholder="जैसे Lucknow" required></div>
+        <div class="field"><label for="sbiradari">बिरादरी</label><select id="sbiradari" required><option value="">बिरादरी चुनें</option><option>सैयद (Syed)</option><option>शेख (Sheikh)</option><option>पठान (Pathan)</option><option>मुगल (Mughal)</option><option>अंसारी (Ansari)</option><option>कुरैशी (Qureshi)</option><option>सिद्दीकी (Siddiqui)</option><option>फारूकी (Farooqui)</option><option>उस्मानी (Usmani)</option><option>अब्बासी (Abbasi)</option><option>खान (Khan)</option><option>मलिक (Malik)</option><option>मिर्जा (Mirza)</option><option>सैफी (Saifi)</option><option>मंसूरी (Mansoori)</option><option>सलमानी (Salmani)</option><option>इदरीसी (Idrisi)</option><option>रायीन (Rayeen)</option><option>रंगरेज (Rangrez)</option><option>दर्जी (Darzi)</option><option>अन्य (Other)</option></select></div>
         <div class="field"><label for="sage">Age Range</label><select id="sage" required><option value="">Select</option><option>18–25</option><option>26–30</option><option>31–35</option><option>36–40</option><option>40+</option></select></div>
       </div>
       <div class="form-actions"><button class="btn primary" type="submit">Search / WhatsApp Inquiry</button></div>
@@ -202,7 +203,7 @@ const WA_NUMBER = "919305209636";
 function sendWhatsApp(message){window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener");}
 document.getElementById("searchForm").addEventListener("submit",function(e){
  e.preventDefault();
- const msg="Namaste, mujhe rishta profile search karni hai.\nLooking for: "+document.getElementById("slooking").value+"\nReligion/Community: "+(document.getElementById("sreligion").value||"Not specified")+"\nCity: "+document.getElementById("scity").value+"\nAge range: "+document.getElementById("sage").value;
+ const msg="Namaste, mujhe rishta profile search karni hai.\nLooking for: "+document.getElementById("slooking").value+"\nReligion/Community: "+(document.getElementById("sreligion").value||"Not specified")+"\nCity: "+document.getElementById("scity").value+"\nBiradari: "+document.getElementById("sbiradari").value+"\nAge range: "+document.getElementById("sage").value;
  sendWhatsApp(msg);
 });
 </script>
