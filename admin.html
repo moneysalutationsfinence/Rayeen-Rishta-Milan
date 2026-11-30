@@ -1,4 +1,4 @@
-<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Panel | राइन रिश्ता मिलन</title><style>
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Panel | Rayeen Rishta Milan Marriage Bureau</title><style>
 :root{--wine:#70245f;--pink:#d83b73;--gold:#f2bd55;--bg:#fff7fb;--ink:#302033}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Devanagari",sans-serif;background:linear-gradient(135deg,#fff7fb,#fff8e9);color:var(--ink)}
 header{background:linear-gradient(115deg,#4a1b62,#8e286d,#d74678);color:white;text-align:center;padding:22px 12px}
@@ -11,7 +11,7 @@ textarea{min-height:90px}.btn{display:inline-block;border:0;border-radius:28px;p
 .btn.alt{background:#f7e5bd;color:#5d1420}.msg{padding:12px;border-radius:10px;background:#fff5e5;margin-top:12px;line-height:1.5}.card{border:1px solid #f0d5e3;border-radius:14px;padding:14px;margin:10px 0;background:#fffafd}
 .card img{width:100px;height:120px;object-fit:cover;border-radius:10px;float:right;margin-left:12px}.muted{color:#766779;font-size:14px}.hide{display:none}
 @media(max-width:600px){.grid{grid-template-columns:1fr}.panel{padding:16px}}
-</style></head><body><header><h1>राइन रिश्ता मिलन</h1><p>Secure Admin Panel</p></header><main><section class="panel"><button id="logout" class="btn alt" style="float:right">Logout</button><h2>सदस्य प्रोफाइल मैनेजमेंट</h2><p class="muted">Pending प्रोफाइल जाँचें। Approve करने पर केवल सीमित जानकारी सदस्य Match पेज पर दिखाई जाएगी।</p><div id="list">लोड हो रहा है...</div></section><section class="panel"><h2>Interest Requests (रुचि अनुरोध)</h2><p class="muted">कौन-सा सदस्य किस प्रोफाइल में रुचि दिखा रहा है, यहाँ देखें और अनुरोध का स्टेटस बदलें।</p><div id="interestList">लोड हो रहा है...</div></section></main><script type="module">
+</style></head><body><header><h1>Rayeen Rishta Milan Marriage Bureau</h1><p>Secure Admin Panel</p></header><main><section class="panel"><button id="logout" class="btn alt" style="float:right">Logout</button><h2>सदस्य प्रोफाइल मैनेजमेंट</h2><p class="muted">Pending प्रोफाइल जाँचें। Approve करने पर केवल सीमित जानकारी सदस्य Match पेज पर दिखाई जाएगी।</p><div id="list">लोड हो रहा है...</div></section><section class="panel"><h2>Interest Requests (रुचि अनुरोध)</h2><p class="muted">कौन-सा सदस्य किस प्रोफाइल में रुचि दिखा रहा है, यहाँ देखें और अनुरोध का स्टेटस बदलें।</p><div id="interestList">लोड हो रहा है...</div></section></main><script type="module">
 import {auth,db} from './firebase-config.js';
 import {onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import {doc,getDoc,collection,getDocs,setDoc,updateDoc,deleteDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
