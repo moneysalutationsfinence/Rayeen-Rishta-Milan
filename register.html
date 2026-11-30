@@ -13,27 +13,27 @@ textarea{min-height:90px}.btn{display:inline-block;border:0;border-radius:28px;p
 @media(max-width:600px){.grid{grid-template-columns:1fr}.panel{padding:16px}}
 </style></head><body>
 <header><h1>Rayeen Rishta Milan Marriage Bureau</h1><p>नया सदस्य रजिस्ट्रेशन</p></header><main>
-<section class="panel"><h2>अपनी प्रोफाइल बनाएँ</h2><p class="muted">आपकी प्रोफाइल पहले Admin जाँचेगा। मंजूरी के बाद ही सीमित जानकारी और फोटो अन्य लॉगिन सदस्यों को दिखाई जाएगी। मोबाइल नंबर और निजी जानकारी सार्वजनिक नहीं होगी।</p>
+<section class="panel"><h2>अपना बायोडाटा भरें</h2><p class="muted">आपका बायोडाटा पहले एडमिन जाँचेगा। मंजूरी मिलने के बाद ही आपकी फोटो और चुनी हुई जानकारी दूसरे सदस्यों को दिखेगी। मोबाइल नंबर और निजी जानकारी गुप्त रहेगी।</p>
 <form id="regForm"><div class="grid">
-<div><label>पूरा नाम *</label><input id="name" required maxlength="70"></div>
-<div><label>ईमेल *</label><input id="email" type="email" required></div>
+<div><label>आपका पूरा नाम *</label><input id="name" required maxlength="70"></div>
+<div><label>ईमेल पता *</label><input id="email" type="email" required></div>
 <div><label>पासवर्ड * (कम से कम 8 अक्षर)</label><input id="password" type="password" minlength="8" required></div>
 <div><label>मोबाइल नंबर *</label><input id="phone" type="tel" required maxlength="15"></div>
-<div><label>आपकी प्रोफाइल *</label><select id="gender" required><option value="">चुनें</option><option value="Bride">दुल्हन (Bride)</option><option value="Groom">दूल्हा (Groom)</option></select></div>
-<div><label>किसके लिए रिश्ता देख रहे हैं? *</label><select id="lookingFor" required><option value="">चुनें</option><option value="Groom">दूल्हा (Groom)</option><option value="Bride">दुल्हन (Bride)</option></select></div>
-<div><label>बिरादरी *</label><select id="biradari" required><option value="">अपनी बिरादरी चुनें</option><option>Syed</option><option>Sheikh</option><option>Pathan</option><option>Mughal</option><option>Ansari</option><option>Qureshi</option><option>Siddiqui</option><option>Farooqui</option><option>Usmani</option><option>Abbasi</option><option>Khan</option><option>Malik</option><option>Mirza</option><option>Saifi</option><option>Mansoori</option><option>Salmani</option><option>Idrisi</option><option>Rayeen</option><option>Rangrez</option><option>Darzi</option><option>Other / अन्य</option></select><input id="biradariOther" placeholder="यदि Other चुना है, अपनी बिरादरी लिखें" maxlength="60" style="margin-top:8px"></div>
-<div><label>उम्र *</label><input id="age" type="number" min="18" max="90" required></div>
-<div><label>शहर *</label><input id="city" required></div>
-<div><label>शिक्षा</label><input id="education"></div>
-<div><label>पेशा</label><input id="occupation"></div>
-<div><label>वैवाहिक स्थिति</label><select id="maritalStatus"><option>Never Married</option><option>Divorced</option><option>Widowed</option></select></div>
-<div><label>अपनी पसंद की उम्र (से)</label><input id="preferredAgeMin" type="number" min="18" max="90" value="18"></div>
-<div><label>अपनी पसंद की उम्र (तक)</label><input id="preferredAgeMax" type="number" min="18" max="90" value="40"></div>
-<div><label>पसंदीदा शहर</label><input id="preferredCity" placeholder="खाली छोड़ सकते हैं"></div>
-<div style="grid-column:1/-1"><label>अपने बारे में</label><textarea id="about" maxlength="1000" placeholder="परिवार, रुचि और अन्य जानकारी"></textarea></div>
-<div style="grid-column:1/-1"><label>पासपोर्ट आकार फोटो *</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp" required><p class="muted">फोटो अपने आप छोटी JPEG में बदली जाएगी। लगभग 180 KB तक रखें।</p><img id="preview" class="hide" style="max-width:130px;max-height:160px;border-radius:10px" alt="फोटो प्रीव्यू"></div>
-</div><label style="display:flex;gap:8px;align-items:flex-start;margin-top:16px"><input id="consent" type="checkbox" required style="width:auto;margin-top:5px"> मैं सहमत हूँ कि मेरी मंजूर की गई सीमित प्रोफाइल जानकारी लॉगिन सदस्यों को दिखाई जा सकती है।</label>
-<button class="btn" type="submit">रजिस्ट्रेशन भेजें</button><a class="btn alt" href="login.html">पहले से सदस्य? Login</a></form><div id="msg" class="msg hide"></div></section></main>
+<div><label>आप लड़के हैं या लड़की? *</label><select id="gender" required><option value="">चुनें</option><option value="Bride">लड़की</option><option value="Groom">लड़का</option></select></div>
+<div><label>आप किसके लिए रिश्ता चाहते हैं? *</label><select id="lookingFor" required><option value="">चुनें</option><option value="Groom">लड़का</option><option value="Bride">लड़की</option></select></div>
+<div><label>आपकी बिरादरी *</label><select id="biradari" required><option value="">बिरादरी चुनें</option><option>सैयद</option><option>शेख</option><option>पठान</option><option>मुगल</option><option>अंसारी</option><option>कुरैशी</option><option>सिद्दीकी</option><option>फारूकी</option><option>उस्मानी</option><option>अब्बासी</option><option>खान</option><option>मलिक</option><option>मिर्ज़ा</option><option>सैफी</option><option>मंसूरी</option><option>सलमानी</option><option>इदरीसी</option><option>राईन</option><option>रंगरेज</option><option>दरजी</option><option>अन्य बिरादरी</option></select><input id="biradariOther" placeholder="यदि आपकी बिरादरी सूची में नहीं है, तो यहाँ लिखें" maxlength="60" style="margin-top:8px"></div>
+<div><label>आपकी उम्र *</label><input id="age" type="number" min="18" max="90" required></div>
+<div><label>आपका शहर *</label><input id="city" required></div>
+<div><label>आपने कितनी पढ़ाई की है?</label><input id="education"></div>
+<div><label>आप क्या काम करते हैं?</label><input id="occupation"></div>
+<div><label>शादी की स्थिति</label><select id="maritalStatus"><option>अविवाहित</option><option>तलाकशुदा</option><option>विधवा / विधुर</option></select></div>
+<div><label>रिश्ते के लिए कम से कम उम्र</label><input id="preferredAgeMin" type="number" min="18" max="90" value="18"></div>
+<div><label>रिश्ते के लिए अधिकतम उम्र</label><input id="preferredAgeMax" type="number" min="18" max="90" value="40"></div>
+<div><label>आप किस शहर में रिश्ता चाहते हैं?</label><input id="preferredCity" placeholder="जरूरी नहीं"></div>
+<div style="grid-column:1/-1"><label>अपने बारे में कुछ बताएं</label><textarea id="about" maxlength="1000" placeholder="परिवार और अपने बारे में जानकारी लिखें"></textarea></div>
+<div style="grid-column:1/-1"><label>अपनी फोटो लगाएँ *</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp" required><p class="muted">साफ फोटो चुनें। फोटो अपने आप छोटी कर दी जाएगी।</p><img id="preview" class="hide" style="max-width:130px;max-height:160px;border-radius:10px" alt="फोटो प्रीव्यू"></div>
+</div><label style="display:flex;gap:8px;align-items:flex-start;margin-top:16px"><input id="consent" type="checkbox" required style="width:auto;margin-top:5px"> मैं सहमत हूँ कि मंजूरी के बाद मेरी फोटो और सीमित जानकारी दूसरे सदस्यों को दिखाई जा सकती है।</label>
+<button class="btn" type="submit">बायोडाटा जमा करें</button><a class="btn alt" href="login.html">पहले से सदस्य हैं? लॉगिन करें</a></form><div id="msg" class="msg hide"></div></section></main>
 <script type="module">
 import {auth,db} from './firebase-config.js';
 import {createUserWithEmailAndPassword} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
@@ -44,8 +44,8 @@ $('photo').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)r
 try{const img=new Image();const url=URL.createObjectURL(f);img.src=url;await img.decode();const scale=Math.min(1,600/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);photoData=c.toDataURL('image/jpeg',.58);URL.revokeObjectURL(url);if(photoData.length>260000){photoData=c.toDataURL('image/jpeg',.42)}if(photoData.length>280000)throw new Error('फोटो बहुत बड़ी है। छोटी फोटो चुनें।');$('preview').src=photoData;$('preview').classList.remove('hide')}catch(err){photoData='';show(err.message||'फोटो पढ़ी नहीं जा सकी।')}});
 $('regForm').addEventListener('submit',async e=>{e.preventDefault();if(!$('consent').checked||!photoData){show('सहमति दें और फोटो चुनें।');return}
 const age=Number($('age').value),min=Number($('preferredAgeMin').value),max=Number($('preferredAgeMax').value);if(age<18||min<18||max<min){show('उम्र 18+ होनी चाहिए और पसंद की उम्र सही भरें।');return}
-const btn=e.submitter;btn.disabled=true;btn.textContent='कृपया प्रतीक्षा करें...';
+const btn=e.submitter;btn.disabled=true;btn.textContent='कृपया रुकें...';
 try{const cred=await createUserWithEmailAndPassword(auth,$('email').value.trim(),$('password').value);const uid=cred.user.uid;
-const biradari=$('biradari').value==='Other / अन्य'?$('biradariOther').value.trim():$('biradari').value;if(!biradari){show('कृपया अपनी बिरादरी चुनें या लिखें।');btn.disabled=false;btn.textContent='रजिस्ट्रेशन भेजें';return}const p={uid,biradari,name:$('name').value.trim(),email:$('email').value.trim(),phone:$('phone').value.trim(),gender:$('gender').value,lookingFor:$('lookingFor').value,age,city:$('city').value.trim(),education:$('education').value.trim(),occupation:$('occupation').value.trim(),maritalStatus:$('maritalStatus').value,preferredAgeMin:min,preferredAgeMax:max,preferredCity:$('preferredCity').value.trim(),about:$('about').value.trim(),photoData,status:'pending',createdAt:serverTimestamp(),updatedAt:serverTimestamp()};
-await setDoc(doc(db,'profiles',uid),p);show('रजिस्ट्रेशन सफल! आपकी प्रोफाइल Admin की मंजूरी के लिए भेज दी गई है। Login करें।');$('regForm').reset();$('preview').classList.add('hide');photoData='';}catch(err){show('रजिस्ट्रेशन नहीं हो सका: '+(err.code||err.message))}finally{btn.disabled=false;btn.textContent='रजिस्ट्रेशन भेजें'}});
+const biradari=$('biradari').value==='अन्य बिरादरी'?$('biradariOther').value.trim():$('biradari').value;if(!biradari){show('कृपया बिरादरी चुनें या लिखें।');btn.disabled=false;btn.textContent='बायोडाटा जमा करें';return}const p={uid,biradari,name:$('name').value.trim(),email:$('email').value.trim(),phone:$('phone').value.trim(),gender:$('gender').value,lookingFor:$('lookingFor').value,age,city:$('city').value.trim(),education:$('education').value.trim(),occupation:$('occupation').value.trim(),maritalStatus:$('maritalStatus').value,preferredAgeMin:min,preferredAgeMax:max,preferredCity:$('preferredCity').value.trim(),about:$('about').value.trim(),photoData,status:'pending',createdAt:serverTimestamp(),updatedAt:serverTimestamp()};
+await setDoc(doc(db,'profiles',uid),p);show('आपका बायोडाटा जमा हो गया है। एडमिन की मंजूरी के बाद आपकी प्रोफाइल दिखाई देगी। अब लॉगिन करें।');$('regForm').reset();$('preview').classList.add('hide');photoData='';}catch(err){show('बायोडाटा जमा नहीं हुआ: '+(err.code||err.message))}finally{btn.disabled=false;btn.textContent='बायोडाटा जमा करें'}});
 </script></body></html>
