@@ -27,8 +27,7 @@ textarea{min-height:90px}.btn{display:inline-block;border:0;border-radius:28px;p
 <div><label>आपने कितनी पढ़ाई की है?</label><input id="education"></div>
 <div><label>आप क्या काम करते हैं?</label><input id="occupation"></div>
 <div><label>शादी की स्थिति</label><select id="maritalStatus"><option>अविवाहित</option><option>तलाकशुदा</option><option>विधवा / विधुर</option></select></div>
-<div><label>रिश्ते के लिए कम से कम उम्र</label><input id="preferredAgeMin" type="number" min="18" max="90" value="18"></div>
-<div><label>रिश्ते के लिए अधिकतम उम्र</label><input id="preferredAgeMax" type="number" min="18" max="90" value="40"></div>
+<input id="preferredAgeMin" type="hidden" value="18"><input id="preferredAgeMax" type="hidden" value="90">
 <div><label>आप किस शहर में रिश्ता चाहते हैं?</label><input id="preferredCity" placeholder="जरूरी नहीं"></div>
 <div style="grid-column:1/-1"><label>अपने बारे में कुछ बताएं</label><textarea id="about" maxlength="1000" placeholder="परिवार और अपने बारे में जानकारी लिखें"></textarea></div>
 <div style="grid-column:1/-1"><label>अपनी फोटो लगाएँ *</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp" required><p class="muted">साफ फोटो चुनें। फोटो अपने आप छोटी कर दी जाएगी।</p><img id="preview" class="hide" style="max-width:130px;max-height:160px;border-radius:10px" alt="फोटो प्रीव्यू"></div>
