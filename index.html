@@ -86,6 +86,15 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f4c5da;border-color:#
 #services .cards .card h3{color:#572044!important}
 #services .cards .emoji{font-size:34px}
 
+
+/* Matrimonial portal-style homepage refresh */
+.shaadi-hero{display:grid;grid-template-columns:1.12fr .88fr;gap:24px;align-items:center;margin:28px auto 18px;padding:clamp(22px,4vw,46px);border-radius:26px;background:radial-gradient(circle at 5% 95%,#f8cfe0 0,transparent 36%),linear-gradient(120deg,#fff 0%,#fff4f8 48%,#fff0df 100%);border:1px solid #efc6d9;box-shadow:0 18px 44px #61204718}
+.shaadi-copy h2{font-size:clamp(34px,5vw,58px);line-height:1.14;color:#69204f;margin:18px 0 14px}.shaadi-copy h2 em{font-style:normal;color:#cf397b}.shaadi-copy p{font-size:18px;line-height:1.75;color:#695568;max-width:600px}.hero-points{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}.hero-points span{padding:8px 12px;border-radius:22px;background:#fff;border:1px solid #f0d5e3;color:#77285d;font-weight:700;font-size:13px}
+.shaadi-search{position:relative;overflow:hidden;padding:24px;border-radius:22px;background:#fff;border:1px solid #f0d4e2;box-shadow:0 12px 32px #61204715}.search-heading{display:flex;align-items:center;gap:12px;color:#70245f;font-size:21px}.search-heading>span{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#ffe5f0;color:#c33378;font-size:25px}.search-heading small{display:block;font-size:13px;color:#92758a;font-weight:500}.search-steps{display:grid;gap:10px;margin:22px 0;color:#66536a}.search-steps span{padding:11px 13px;border-radius:10px;background:#fff7fb;border:1px solid #f5e1eb}.search-main{display:block;width:100%}.search-login{text-align:center;font-size:13px;color:#786477;margin-top:14px}.search-login a{color:#b42d70;font-weight:800}.hero-art{display:block;width:100%;max-height:145px;object-fit:cover;object-position:center 38%;border-radius:12px;margin-top:18px;opacity:.95}
+.quick-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px auto 30px}.quick-stats div{display:flex;align-items:center;justify-content:center;gap:12px;padding:15px;background:#fff;border:1px solid #f0d5e3;border-radius:14px;box-shadow:0 5px 16px #69234b0c}.quick-stats b{font-size:22px;color:#c03479}.quick-stats span{font-size:13px;color:#705d70}
+.premium-teaser{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;background:linear-gradient(120deg,#4c1858,#92286d 65%,#c43c7a)!important;color:#fff!important;border:0!important}.premium-teaser h2{color:#fff;margin:0 0 8px}.premium-teaser p{color:#ffe7f2;line-height:1.65;margin:0}.premium-price{font-size:30px;font-weight:900;color:#ffe6a7;white-space:nowrap}.premium-teaser .btn{background:#ffe4a6;color:#5c1d4c}
+@media(max-width:760px){.shaadi-hero{grid-template-columns:1fr;padding:20px}.shaadi-copy h2{font-size:38px}.quick-stats{grid-template-columns:1fr}.quick-stats div{justify-content:flex-start}.premium-teaser{grid-template-columns:1fr;text-align:center}.premium-price{white-space:normal}}
+
 </style>
 </head>
 <body>
@@ -100,16 +109,26 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f4c5da;border-color:#
   </div>
 </header>
 <nav aria-label="मुख्य मेन्यू">
-  <a href="#home">Home</a><a href="#about">About Us</a><a href="#services">Our Services⌄</a><a href="register.html">Register</a><a href="#search">Search Profile</a><a href="#stories">Success Stories</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="login.html">Member Login</a>
+  <a href="#home">Home</a><a href="#about">About Us</a><a href="#services">Our Services⌄</a><a href="register.html">Register</a><a href="#search">Search Profile</a><a href="#premium">Premium</a><a href="#stories">Success Stories</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="login.html">Member Login</a>
 </nav>
 <main class="container">
-  <section class="hero">
-    <img class="poster-banner" src="assets/poster.svg" alt="Rayeen Rishta Milan Marriage Bureau welcome poster">
-    <div class="eyebrow">Trusted Matrimonial Services</div>
-    <h2>सही जीवनसाथी की तलाश<br>अब हुई आसान...</h2>
-    <p>सिर्फ एक रिश्ता नहीं, साथ निभाने का वादा...<br>आपके परिवार के लिए सम्मानजनक और भरोसेमंद रिश्ता परिचय सेवा।</p>
-    <div class="actions"><a class="btn primary" href="register.html">Register Now &gt;</a><a class="btn secondary" href="tel:+919305209636">Call Now · 9305209636</a></div>
+  <section class="shaadi-hero">
+    <div class="shaadi-copy">
+      <span class="eyebrow">☪ मुस्लिम मैट्रिमोनियल सर्विस</span>
+      <h2>आपकी नई शुरुआत<br><em>एक सही रिश्ते</em> से</h2>
+      <p>अपने परिवार के लिए भरोसेमंद रिश्ता खोजें। प्रोफाइल देखें, पसंद भेजें और परिवार की सहमति से आगे बढ़ें।</p>
+      <div class="hero-points"><span>✓ गोपनीय प्रोफाइल</span><span>✓ Admin Verified</span><span>✓ स्मार्ट मैचिंग</span></div>
+      <div class="actions"><a class="btn primary" href="register.html">मुफ्त रजिस्ट्रेशन करें</a><a class="btn secondary" href="login.html">लॉगिन करें</a></div>
+    </div>
+    <div class="shaadi-search">
+      <div class="search-heading"><span>♥</span><div><b>अपना जीवनसाथी खोजें</b><small>Find your perfect match</small></div></div>
+      <div class="search-steps"><span>1. अपनी पसंद चुनें</span><span>2. प्रोफाइल देखें</span><span>3. Interest भेजें</span></div>
+      <a class="btn primary search-main" href="#search">रिश्ते खोजें →</a>
+      <div class="search-login">पहले से सदस्य हैं? <a href="login.html">Login यहाँ करें</a></div>
+      <img src="assets/poster.svg" alt="Rayeen Rishta Milan" class="hero-art">
+    </div>
   </section>
+  <div class="quick-stats"><div><b>18+</b><span>केवल वयस्क सदस्य</span></div><div><b>100%</b><span>गोपनीयता प्राथमिकता</span></div><div><b>365 दिन</b><span>Premium सदस्यता</span></div></div>
   <div class="trust">
     <div><span>✓</span>Verified Profiles*</div><div><span>♥</span>Trusted Service</div><div><span>🔒</span>Safe &amp; Secure</div><div><span>🤝</span>Personalized Match</div><div><span>👨‍👩‍👧</span>Family Support</div>
   </div>
@@ -137,6 +156,10 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f4c5da;border-color:#
     <p class="lead">लॉगिन करने के बाद आपकी प्रोफाइल के अनुसार उम्र, शहर, पेशा और शिक्षा से मिलते रिश्ते यहाँ दिखेंगे।</p>
     <div id="homeMatchStatus" class="notice">आपकी सदस्यता जाँची जा रही है...</div>
     <div id="homeMatchList" class="cards"></div>
+  </section>
+  <section class="panel premium-teaser" id="premium">
+    <div><h2>Premium Membership</h2><p>साल भर के लिए Premium बनें। भुगतान की Admin पुष्टि के बाद पात्र सदस्यों के मोबाइल नंबर देखने की सुविधा मिलेगी। घर का पूरा पता निजी रहेगा।</p></div>
+    <div><div class="premium-price">₹1,999 / साल</div><a class="btn" href="premium.html">Premium देखें</a></div>
   </section>
   <section class="panel" id="services">
     <h2 class="section-title">Our Services – हमारी सेवाएँ</h2>
