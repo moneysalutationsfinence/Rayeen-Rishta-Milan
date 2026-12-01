@@ -42,6 +42,34 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
+
+    function isPremiumMember() {
+      return isApprovedMember()
+        && exists(/databases/$(database)/documents/profiles/$(request.auth.uid))
+        && get(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.premiumUntil > request.time;
+    }
+
+    match /paymentRequests/{uid} {
+      allow get: if isOwner(uid) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if isOwner(uid)
+        && request.resource.data.memberId == uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.amount == 1999;
+      allow update: if isAdmin() || (isOwner(uid)
+        && resource.data.status == 'rejected'
+        && request.resource.data.memberId == uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.amount == 1999);
+      allow delete: if isAdmin();
+    }
+
+    match /premiumContacts/{uid} {
+      allow get: if isAdmin() || isPremiumMember();
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
     // Interest requests can be read by sender, recipient, or admin.
     match /interests/{interestId} {
       allow create: if signedIn()
