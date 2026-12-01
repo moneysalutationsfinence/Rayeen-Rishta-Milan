@@ -132,6 +132,12 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f4c5da;border-color:#
     </form>
     <p class="notice">अभी यह फ़ॉर्म आपकी खोज की जानकारी WhatsApp पर भेजता है। वास्तविक ऑनलाइन प्रोफ़ाइल डेटाबेस से खोज और फ़िल्टर सुविधा अलग से सुरक्षित डेटाबेस जोड़ने के बाद चालू होगी।</p>
   </section>
+  <section class="panel" id="homeMatches">
+    <h2 class="section-title">आपके लिए रिश्ते – Automatic Matches</h2>
+    <p class="lead">लॉगिन करने के बाद आपकी प्रोफाइल के अनुसार उम्र, शहर, पेशा और शिक्षा से मिलते रिश्ते यहाँ दिखेंगे।</p>
+    <div id="homeMatchStatus" class="notice">आपकी सदस्यता जाँची जा रही है...</div>
+    <div id="homeMatchList" class="cards"></div>
+  </section>
   <section class="panel" id="services">
     <h2 class="section-title">Our Services – हमारी सेवाएँ</h2>
     <p class="lead">Marriage Bureau Services</p>
@@ -198,13 +204,37 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f4c5da;border-color:#
   <p>Follow Us: <a href="https://wa.me/919305209636">WhatsApp</a></p>
   <p>© 2026 Rayeen Rishta Milan. All rights reserved.</p>
 </footer>
-<script>
-const WA_NUMBER = "919305209636";
+<script type="module">
+import {auth,db} from './firebase-config.js';
+import {onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import {doc,getDoc,collection,getDocs,query,where} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+const WA_NUMBER="919305209636";
 function sendWhatsApp(message){window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener");}
-document.getElementById("searchForm").addEventListener("submit",function(e){
- e.preventDefault();
- const msg="Namaste, mujhe rishta profile search karni hai.\nLooking for: "+document.getElementById("slooking").value+"\nReligion/Community: "+(document.getElementById("sreligion").value||"Not specified")+"\nCity: "+document.getElementById("scity").value+"\nBiradari: "+document.getElementById("sbiradari").value+"\nAge range: "+document.getElementById("sage").value;
- sendWhatsApp(msg);
+document.getElementById("searchForm").addEventListener("submit",function(e){e.preventDefault();const msg="Namaste, mujhe rishta profile search karni hai.\\nLooking for: "+document.getElementById("slooking").value+"\\nReligion/Community: "+(document.getElementById("sreligion").value||"Not specified")+"\\nCity: "+document.getElementById("scity").value+"\\nBiradari: "+document.getElementById("sbiradari").value+"\\nAge range: "+document.getElementById("sage").value;sendWhatsApp(msg);});
+const statusBox=document.getElementById('homeMatchStatus'),list=document.getElementById('homeMatchList');
+function esc(v){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function photo(v){return typeof v==='string'&&v.startsWith('data:image/jpeg;base64,')?v:'';}
+onAuthStateChanged(auth,async user=>{
+ if(!user){statusBox.innerHTML='मैच देखने के लिए <a href="login.html"><b>Member Login</b></a> करें। आपकी निजी प्रोफाइल सार्वजनिक नहीं होगी।';return;}
+ try{
+  const admin=await getDoc(doc(db,'admins',user.uid));if(admin.exists()){statusBox.textContent='Admin लॉगिन है। सदस्य मैच देखने के लिए Member खाते से लॉगिन करें।';return;}
+  const mine=await getDoc(doc(db,'profiles',user.uid));if(!mine.exists()){statusBox.textContent='आपकी प्रोफाइल नहीं मिली।';return;}
+  const p=mine.data();if(p.status!=='approved'){statusBox.textContent='आपकी प्रोफाइल Admin की मंजूरी की प्रतीक्षा में है।';return;}
+  statusBox.textContent='आपके लिए उपलब्ध मंजूर रिश्ते:';
+  const snap=await getDocs(query(collection(db,'publicProfiles'),where('status','==','approved'))),matches=[];
+  const norm=v=>String(v||'').trim().toLocaleLowerCase();
+  const similarity=(a,b)=>{const x=norm(a),y=norm(b);if(!x||!y)return null;if(x===y)return 1;const xs=new Set(x.split(/\\s+/)),ys=new Set(y.split(/\\s+/));const n=[...xs].filter(t=>t.length>2&&ys.has(t)).length;return n? n/Math.max(xs.size,ys.size):0;};
+  snap.forEach(d=>{if(d.id===user.uid)return;const m=d.data();if(p.lookingFor&&m.gender!==p.lookingFor)return;if(m.lookingFor&&m.lookingFor!==p.gender)return;
+   const age=Number(m.age),myAge=Number(p.age),min=Number(p.preferredAgeMin||18),max=Number(p.preferredAgeMax||100),mmin=Number(m.preferredAgeMin||18),mmax=Number(m.preferredAgeMax||100);if(age<min||age>max||myAge<mmin||myAge>mmax)return;
+   const cityA=norm(p.preferredCity)||norm(p.city),cityB=norm(m.city),cityC=norm(m.preferredCity)||norm(p.city);
+   const cityScores=[];if(cityA&&cityB)cityScores.push(cityA===cityB?1:0);if(cityC&&norm(p.city))cityScores.push(cityC===norm(p.city)?1:0);
+   const cityScore=cityScores.length?cityScores.reduce((a,b)=>a+b,0)/cityScores.length:null,job=similarity(p.occupation,m.occupation),edu=similarity(p.education,m.education);
+   let earned=40,total=40;if(cityScore!==null){earned+=20*cityScore;total+=20;}if(job!==null){earned+=20*job;total+=20;}if(edu!==null){earned+=20*edu;total+=20;}
+   matches.push({id:d.id,m,score:Math.round(earned/total*100)});
+  });
+  matches.sort((a,b)=>b.score-a.score);if(!matches.length){list.innerHTML='';statusBox.textContent='अभी आपकी उम्र और पसंद के अनुसार कोई मंजूर मैच उपलब्ध नहीं है।';return;}
+  list.innerHTML=matches.map(x=>'<article class="card">'+(photo(x.m.photoData)?'<img src="'+photo(x.m.photoData)+'" alt="Profile photo" style="width:100px;height:120px;object-fit:cover;border-radius:10px;float:right;margin-left:10px">':'')+'<h3>'+esc(x.m.name||'सदस्य')+'</h3><p>'+esc(x.m.age)+' वर्ष · '+esc(x.m.city||'')+'</p><p>'+esc(x.m.education||'')+' · '+esc(x.m.occupation||'')+'</p><p><b>Match: '+x.score+'%</b></p><div style="clear:both"></div><a class="btn primary" href="member.html">पूरा मैच देखें / Interest भेजें</a></article>').join('');
+ }catch(e){statusBox.textContent='मैच लोड नहीं हुए: '+e.message+' कृपया Member Login करें।';}
 });
 </script>
 </body>
