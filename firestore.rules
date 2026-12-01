@@ -69,7 +69,7 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // Premium members can fetch a single phone number only for an approved profile.
+    // Only Admin can read and create verified Premium payment history records.\n    match /premiumPaymentHistory/{historyId} {\n      allow get, list: if isAdmin();\n      allow create: if isAdmin();\n      allow update, delete: if isAdmin();\n    }\n\n    // Premium members can fetch a single phone number only for an approved profile.
     // Members cannot list this collection; full addresses are never stored here.
     match /premiumContacts/{uid} {
       allow get: if isAdmin() || (
