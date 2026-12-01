@@ -12,6 +12,11 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/profiles/$(request.auth.uid))
         && get(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.status == 'approved';
     }
+    function isPremiumMember() {
+      return isApprovedMember()
+        && get(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.premiumUntil is timestamp
+        && get(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.premiumUntil > request.time;
+    }
 
     // Admin records are created manually by the project owner in Firebase Console.
     match /admins/{uid} {
@@ -35,20 +40,13 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // Limited profile cards: signed-in members see only approved profiles.
-    // Do not put phone, email, address, or private biodata in this collection.
+    // Public profile cards contain limited, non-contact information only.
     match /publicProfiles/{uid} {
       allow get, list: if (isAdmin() || isApprovedMember()) && resource.data.status == 'approved';
       allow create, update, delete: if isAdmin();
     }
 
-
-    function isPremiumMember() {
-      return isApprovedMember()
-        && exists(/databases/$(database)/documents/profiles/$(request.auth.uid))
-        && get(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.premiumUntil > request.time;
-    }
-
+    // A member may submit their own ₹1,999 premium payment request.
     match /paymentRequests/{uid} {
       allow get: if isOwner(uid) || isAdmin();
       allow list: if isAdmin();
@@ -64,8 +62,14 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Premium members can fetch a single phone number only for an approved profile.
+    // Members cannot list this collection; full addresses are never stored here.
     match /premiumContacts/{uid} {
-      allow get: if isAdmin() || isPremiumMember();
+      allow get: if isAdmin() || (
+        isPremiumMember()
+        && exists(/databases/$(database)/documents/profiles/$(uid))
+        && get(/databases/$(database)/documents/profiles/$(uid)).data.status == 'approved'
+      );
       allow list: if isAdmin();
       allow create, update, delete: if isAdmin();
     }
