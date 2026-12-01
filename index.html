@@ -238,7 +238,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f4c5da;border-color:#
 <script type="module">
 import {auth,db} from './firebase-config.js';
 import {onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
-import {doc,getDoc,collection,getDocs,query,where} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+import {doc,getDoc,collection,getDocs,query,where,addDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 let signedInUser=null;
 const searchForm=document.getElementById('searchForm');
 const searchStatus=document.getElementById('searchStatus');
