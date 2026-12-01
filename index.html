@@ -95,6 +95,14 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f4c5da;border-color:#
 .premium-teaser{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;background:linear-gradient(120deg,#4c1858,#92286d 65%,#c43c7a)!important;color:#fff!important;border:0!important}.premium-teaser h2{color:#fff;margin:0 0 8px}.premium-teaser p{color:#ffe7f2;line-height:1.65;margin:0}.premium-price{font-size:30px;font-weight:900;color:#ffe6a7;white-space:nowrap}.premium-teaser .btn{background:#ffe4a6;color:#5c1d4c}
 @media(max-width:760px){.shaadi-hero{grid-template-columns:1fr;padding:20px}.shaadi-copy h2{font-size:38px}.quick-stats{grid-template-columns:1fr}.quick-stats div{justify-content:flex-start}.premium-teaser{grid-template-columns:1fr;text-align:center}.premium-price{white-space:normal}}
 
+
+#searchResults{margin-top:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#searchResults .card{min-width:0}
+#searchResults .card img{width:105px;height:125px;object-fit:cover;border-radius:12px;float:right;margin:0 0 10px 12px}
+#searchResults .card .match-actions{display:flex;gap:8px;flex-wrap:wrap;clear:both;padding-top:10px}
+#searchResults .card .match-actions .btn{font-size:14px;padding:10px 14px}
+@media(max-width:600px){#searchResults{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -138,7 +146,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f4c5da;border-color:#
   </section>
   <section class="panel" id="search">
     <h2 class="section-title">⌕ Find Your Perfect Match</h2>
-    <p class="lead">अपनी पसंद और आवश्यकताएँ बताइए। हमारी टीम आपसे संपर्क करके उपलब्ध परिचयों के बारे में जानकारी देगी।</p>
+    <p class="lead">अपनी पसंद चुनें और वेबसाइट के मंजूर सदस्य प्रोफाइल में तुरंत अपने रिश्ते खोजें। यह खोज WhatsApp पर नहीं जाएगी।</p>
     <form id="searchForm">
       <div class="formgrid">
         <div class="field"><label for="slooking">Looking For</label><select id="slooking" required><option value="">Select</option><option>Bride</option><option>Groom</option></select></div>
@@ -147,9 +155,9 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f4c5da;border-color:#
         <div class="field"><label for="sbiradari">बिरादरी</label><select id="sbiradari" required><option value="">बिरादरी चुनें</option><option>सैयद (Syed)</option><option>शेख (Sheikh)</option><option>पठान (Pathan)</option><option>मुगल (Mughal)</option><option>अंसारी (Ansari)</option><option>कुरैशी (Qureshi)</option><option>सिद्दीकी (Siddiqui)</option><option>फारूकी (Farooqui)</option><option>उस्मानी (Usmani)</option><option>अब्बासी (Abbasi)</option><option>खान (Khan)</option><option>मलिक (Malik)</option><option>मिर्जा (Mirza)</option><option>सैफी (Saifi)</option><option>मंसूरी (Mansoori)</option><option>सलमानी (Salmani)</option><option>इदरीसी (Idrisi)</option><option>रायीन (Rayeen)</option><option>रंगरेज (Rangrez)</option><option>दर्जी (Darzi)</option><option>अन्य (Other)</option></select></div>
         <div class="field"><label for="sage">Age Range</label><select id="sage" required><option value="">Select</option><option>18–25</option><option>26–30</option><option>31–35</option><option>36–40</option><option>40+</option></select></div>
       </div>
-      <div class="form-actions"><button class="btn primary" type="submit">Search / WhatsApp Inquiry</button></div>
+      <div class="form-actions"><button class="btn primary" type="submit">🔎 वेबसाइट पर रिश्ते खोजें</button></div>
     </form>
-    <p class="notice">अभी यह फ़ॉर्म आपकी खोज की जानकारी WhatsApp पर भेजता है। वास्तविक ऑनलाइन प्रोफ़ाइल डेटाबेस से खोज और फ़िल्टर सुविधा अलग से सुरक्षित डेटाबेस जोड़ने के बाद चालू होगी।</p>
+    <div id="searchStatus" class="notice" role="status">खोजने के लिए Member Login करें। केवल Admin द्वारा मंजूर प्रोफाइल दिखाई जाएँगी।</div><div id="searchResults" class="cards" aria-live="polite"></div>
   </section>
   <section class="panel" id="homeMatches">
     <h2 class="section-title">आपके लिए रिश्ते – Automatic Matches</h2>
@@ -231,13 +239,56 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f4c5da;border-color:#
 import {auth,db} from './firebase-config.js';
 import {onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import {doc,getDoc,collection,getDocs,query,where} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
-const WA_NUMBER="919305209636";
-function sendWhatsApp(message){window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener");}
-document.getElementById("searchForm").addEventListener("submit",function(e){e.preventDefault();const msg="Namaste, mujhe rishta profile search karni hai.\\nLooking for: "+document.getElementById("slooking").value+"\\nReligion/Community: "+(document.getElementById("sreligion").value||"Not specified")+"\\nCity: "+document.getElementById("scity").value+"\\nBiradari: "+document.getElementById("sbiradari").value+"\\nAge range: "+document.getElementById("sage").value;sendWhatsApp(msg);});
+let signedInUser=null;
+const searchForm=document.getElementById('searchForm');
+const searchStatus=document.getElementById('searchStatus');
+const searchResults=document.getElementById('searchResults');
+function normText(v){return String(v||'').trim().toLocaleLowerCase().replace(/[()]/g,'').replace(/\\s+/g,' ');}
+function ageBounds(v){if(v==='18–25')return [18,25];if(v==='26–30')return [26,30];if(v==='31–35')return [31,35];if(v==='36–40')return [36,40];if(v==='40+')return [40,100];return [18,100];}
+function safePhoto(v){return typeof v==='string'&&v.startsWith('data:image/jpeg;base64,')?v:'';}
+searchForm.addEventListener('submit',async e=>{
+ e.preventDefault();searchResults.innerHTML='';
+ if(!signedInUser){searchStatus.innerHTML='ऑटोमैटिक मैच देखने के लिए पहले <a href="login.html"><b>Member Login</b></a> करें।';return;}
+ searchStatus.textContent='आपकी पसंद के अनुसार मंजूर प्रोफाइल खोजी जा रही हैं...';
+ try{
+  const admin=await getDoc(doc(db,'admins',signedInUser.uid));
+  if(admin.exists()){searchStatus.textContent='Admin खाते से रिश्ते नहीं खोजे जा सकते। कृपया Member खाते से Login करें।';return;}
+  const mine=await getDoc(doc(db,'profiles',signedInUser.uid));
+  if(!mine.exists()||mine.data().status!=='approved'){searchStatus.textContent='पहले अपनी Member प्रोफाइल पूरी करें और Admin की मंजूरी का इंतजार करें।';return;}
+  const looking=document.getElementById('slooking').value;
+  const city=normText(document.getElementById('scity').value);
+  const biradari=normText(document.getElementById('sbiradari').value);
+  const [minAge,maxAge]=ageBounds(document.getElementById('sage').value);
+  const mineData=mine.data();
+  const snap=await getDocs(query(collection(db,'publicProfiles'),where('status','==','approved')));
+  const found=[];
+  snap.forEach(d=>{
+   if(d.id===signedInUser.uid)return;
+   const p=d.data(),age=Number(p.age);
+   if(p.gender!==looking||!Number.isFinite(age)||age<minAge||age>maxAge)return;
+   if(city&&normText(p.city)!==city)return;
+   if(biradari&&normText(p.biradari)!==biradari)return;
+   if(p.lookingFor&&p.lookingFor!==mineData.gender)return;
+   const preferredMin=Number(p.preferredAgeMin||18),preferredMax=Number(p.preferredAgeMax||100),myAge=Number(mineData.age);
+   if(myAge&& (myAge<preferredMin||myAge>preferredMax))return;
+   found.push({id:d.id,p});
+  });
+  if(!found.length){searchStatus.textContent='आपकी चुनी हुई उम्र, शहर और बिरादरी के अनुसार अभी कोई मंजूर प्रोफाइल नहीं मिली। बाद में फिर खोजें।';return;}
+  searchStatus.textContent=found.length+' मंजूर प्रोफाइल मिलीं। पसंद आने पर Interest भेजें।';
+  for(const item of found){
+   const p=item.p,card=document.createElement('article');card.className='card';
+   card.innerHTML=(safePhoto(p.photoData)?'<img src="'+safePhoto(p.photoData)+'" alt="प्रोफाइल फोटो">':'')+
+    '<h3>'+esc(p.name||'सदस्य')+'</h3><p>'+esc(String(p.age||''))+' वर्ष · '+esc(p.city||'')+'</p><p>'+esc(p.biradari||'')+'</p><p>'+esc(p.education||'')+' · '+esc(p.occupation||'')+'</p><p class="hint">Admin Approved Profile</p><div class="match-actions"><button class="btn primary" type="button">Interest भेजें</button></div>';
+   card.querySelector('button').onclick=async()=>{const btn=card.querySelector('button');btn.disabled=true;try{await addDoc(collection(db,'interests'),{senderId:signedInUser.uid,receiverId:item.id,status:'pending',createdAt:serverTimestamp()});btn.textContent='Interest भेज दिया';}catch(err){btn.disabled=false;alert('Interest नहीं भेजा जा सका: '+err.message)}};
+   searchResults.append(card);
+  }
+ }catch(err){searchStatus.textContent='प्रोफाइल खोजने में समस्या: '+err.message;}
+});
 const statusBox=document.getElementById('homeMatchStatus'),list=document.getElementById('homeMatchList');
 function esc(v){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function photo(v){return typeof v==='string'&&v.startsWith('data:image/jpeg;base64,')?v:'';}
 onAuthStateChanged(auth,async user=>{
+ signedInUser=user||null;
  if(!user){statusBox.innerHTML='मैच देखने के लिए <a href="login.html"><b>Member Login</b></a> करें। आपकी निजी प्रोफाइल सार्वजनिक नहीं होगी।';return;}
  try{
   const admin=await getDoc(doc(db,'admins',user.uid));if(admin.exists()){statusBox.textContent='Admin लॉगिन है। सदस्य मैच देखने के लिए Member खाते से लॉगिन करें।';return;}
