@@ -27,19 +27,20 @@ const genderKnown=!!p.lookingFor&&!!m.lookingFor;
 const genderOk=(!p.lookingFor||m.gender===p.lookingFor)&&(!m.lookingFor||p.gender===m.lookingFor);
 const ageOk=theirAge>=myMin&&theirAge<=myMax&&myAge>=theirMin&&myAge<=theirMax;
 if(!genderOk||!ageOk)return;
-const norm=v=>String(v||'').trim().toLocaleLowerCase();
-const myCityPref=norm(p.preferredCity),theirCityPref=norm(m.preferredCity);
-const cityOk=!myCityPref||!norm(m.city)||norm(m.city)===myCityPref;
-const reciprocalCityOk=!theirCityPref||!norm(p.city)||norm(p.city)===theirCityPref;
-let earned=0,possible=0;
-if(genderKnown){earned+=40;possible+=40}
-earned+=40;possible+=40;
-if(myCityPref){possible+=10;if(cityOk)earned+=10}
-if(theirCityPref){possible+=10;if(reciprocalCityOk)earned+=10}
-const score=Math.round(possible?earned/possible*100:100);
-cards.push({id:d.id,m,score,genderKnown,cityOk,reciprocalCityOk});});
+const norm=v=>String(v||'').trim().toLocaleLowerCase().replace(/[^\\p{L}\\p{N} ]/gu,'').replace(/\\s+/g,' ');
+const similarity=(a,b)=>{const x=norm(a),y=norm(b);if(!x||!y)return null;if(x===y)return 1;const xs=new Set(x.split(' ')),ys=new Set(y.split(' '));const common=[...xs].filter(t=>t.length>2&&ys.has(t)).length;return common?common/Math.max(xs.size,ys.size):0};
+const myCityTarget=norm(p.preferredCity)||norm(p.city),theirCityTarget=norm(m.preferredCity)||norm(m.city);
+const cityChecks=[];if(myCityTarget&&norm(m.city))cityChecks.push(myCityTarget===norm(m.city)?1:0);if(theirCityTarget&&norm(p.city))cityChecks.push(theirCityTarget===norm(p.city)?1:0);
+const cityScore=cityChecks.length?cityChecks.reduce((a,b)=>a+b,0)/cityChecks.length:null;
+const professionScore=similarity(p.occupation,m.occupation),educationScore=similarity(p.education,m.education);
+let earned=40,possible=40;
+if(cityScore!==null){possible+=20;earned+=20*cityScore}
+if(professionScore!==null){possible+=20;earned+=20*professionScore}
+if(educationScore!==null){possible+=20;earned+=20*educationScore}
+const score=Math.round(earned/possible*100);
+cards.push({id:d.id,m,score,genderKnown,cityOk:cityScore===1,reciprocalCityOk:cityScore===1});});
 cards.sort((a,b)=>b.score-a.score);$('matches').innerHTML=cards.length?'':'अभी आपकी पसंद के अनुसार कोई मंजूर प्रोफाइल उपलब्ध नहीं है।';
-for(const x of cards){count++;const el=document.createElement('div');el.className='card';const m=x.m;el.innerHTML=(safePhoto(m.photoData)?'<img src="'+safePhoto(m.photoData)+'" alt="Profile photo">':'')+'<b>'+esc(m.name||'सदस्य')+'</b><p>'+esc(String(m.age||''))+' वर्ष · '+esc(m.city||'')+'</p><p>'+esc(m.education||'')+' · '+esc(m.occupation||'')+'</p><p><b>Match: '+x.score+'%</b></p><button class="btn" data-id="'+x.id+'">Interest भेजें</button><div style="clear:both"></div>';el.querySelector('button').onclick=async()=>{try{await addDoc(collection(db,'interests'),{senderId:u.uid,receiverId:x.id,status:'pending',createdAt:serverTimestamp()});el.querySelector('button').disabled=true;el.querySelector('button').textContent='Interest भेज दिया'}catch(e){alert('Request नहीं भेजी गई: '+e.message)}};$('matches').append(el)}
+for(const x of cards){count++;const el=document.createElement('div');el.className='card';const m=x.m;el.innerHTML=(safePhoto(m.photoData)?'<img src="'+safePhoto(m.photoData)+'" alt="Profile photo">':'')+'<b>'+esc(m.name||'सदस्य')+'</b><p>'+esc(String(m.age||''))+' वर्ष · '+esc(m.city||'')+'</p><p>'+esc(m.education||'')+' · '+esc(m.occupation||'')+'</p><p><b>Match: '+x.score+'%</b></p><p class="muted">मैचिंग: उम्र · शहर · पेशा · शिक्षा</p><button class="btn" data-id="'+x.id+'">Interest भेजें</button><div style="clear:both"></div>';el.querySelector('button').onclick=async()=>{try{await addDoc(collection(db,'interests'),{senderId:u.uid,receiverId:x.id,status:'pending',createdAt:serverTimestamp()});el.querySelector('button').disabled=true;el.querySelector('button').textContent='Interest भेज दिया'}catch(e){alert('Request नहीं भेजी गई: '+e.message)}};$('matches').append(el)}
 }catch(e){$('mine').textContent='डेटा लोड नहीं हुआ: '+e.message}});
 function safePhoto(s){return typeof s==='string'&&s.startsWith('data:image/jpeg;base64,')&&/^[A-Za-z0-9+/=]+$/.test(s.slice(23))?s:''}
 function esc(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
