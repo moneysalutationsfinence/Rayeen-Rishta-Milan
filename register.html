@@ -22,11 +22,25 @@ textarea{min-height:90px}.btn{display:inline-block;border:0;border-radius:28px;p
 <div><label>आप लड़के हैं या लड़की? *</label><select id="gender" required><option value="">चुनें</option><option value="Bride">लड़की</option><option value="Groom">लड़का</option></select></div>
 <div><label>आप किसके लिए रिश्ता चाहते हैं? *</label><select id="lookingFor" required><option value="">चुनें</option><option value="Groom">लड़का</option><option value="Bride">लड़की</option></select></div>
 <div><label>आपकी बिरादरी *</label><select id="biradari" required><option value="">बिरादरी चुनें</option><option>सैयद</option><option>शेख</option><option>पठान</option><option>मुगल</option><option>अंसारी</option><option>कुरैशी</option><option>सिद्दीकी</option><option>फारूकी</option><option>उस्मानी</option><option>अब्बासी</option><option>खान</option><option>मलिक</option><option>मिर्ज़ा</option><option>सैफी</option><option>मंसूरी</option><option>सलमानी</option><option>इदरीसी</option><option>राईन</option><option>रंगरेज</option><option>दरजी</option><option>अन्य बिरादरी</option></select><input id="biradariOther" placeholder="यदि आपकी बिरादरी सूची में नहीं है, तो यहाँ लिखें" maxlength="60" style="margin-top:8px"></div>
+<div style="grid-column:1/-1;background:#fff0f6;padding:10px 13px;border-radius:10px;color:#70245f;font-weight:800">व्यक्तिगत जानकारी</div>
+<div><label>जन्मतिथि *</label><input id="dob" type="date" required></div>
 <div><label>आपकी उम्र *</label><input id="age" type="number" min="18" max="90" required></div>
-<div><label>आपका शहर *</label><input id="city" required></div>
-<div><label>आपने कितनी पढ़ाई की है?</label><input id="education"></div>
-<div><label>आप क्या काम करते हैं?</label><input id="occupation"></div>
+<div><label>ब्लड ग्रुप</label><select id="bloodGroup"><option value="">चुनें</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option><option>पता नहीं</option></select></div>
+<div><label>लंबाई (जैसे 5 फीट 2 इंच)</label><input id="height" placeholder="जैसे 5 फीट 2 इंच"></div>
+<div><label>वजन (किलो में)</label><input id="weight" type="number" min="1" max="300" placeholder="जैसे 48"></div>
+<div><label>आपने कितनी पढ़ाई की है?</label><input id="education" placeholder="जैसे BBA, MBA"></div>
+<div><label>आपका पेशा / नौकरी</label><input id="occupation" placeholder="जैसे HR Manager"></div>
 <div><label>शादी की स्थिति</label><select id="maritalStatus"><option>अविवाहित</option><option>तलाकशुदा</option><option>विधवा / विधुर</option></select></div>
+<div style="grid-column:1/-1;background:#fff0f6;padding:10px 13px;border-radius:10px;color:#70245f;font-weight:800">परिवार की जानकारी</div>
+<div><label>पिता का नाम</label><input id="fatherName"></div>
+<div><label>पिता का पेशा</label><input id="fatherOccupation"></div>
+<div><label>माता का नाम</label><input id="motherName"></div>
+<div><label>माता का पेशा</label><input id="motherOccupation" placeholder="जैसे गृहिणी"></div>
+<div><label>भाई कितने हैं?</label><input id="brothers" type="number" min="0" max="30"></div>
+<div><label>बहन कितनी हैं?</label><input id="sisters" type="number" min="0" max="30"></div>
+<div style="grid-column:1/-1;background:#fff0f6;padding:10px 13px;border-radius:10px;color:#70245f;font-weight:800">अन्य जानकारी</div>
+<div style="grid-column:1/-1"><label>पूरा पता</label><textarea id="address" placeholder="मकान, मोहल्ला, शहर, जिला और राज्य"></textarea></div>
+<div><label>आपका शहर *</label><input id="city" required></div>
 <input id="preferredAgeMin" type="hidden" value="18"><input id="preferredAgeMax" type="hidden" value="90">
 <div><label>आप किस शहर में रिश्ता चाहते हैं?</label><input id="preferredCity" placeholder="जरूरी नहीं"></div>
 <div style="grid-column:1/-1"><label>अपने बारे में कुछ बताएं</label><textarea id="about" maxlength="1000" placeholder="परिवार और अपने बारे में जानकारी लिखें"></textarea></div>
@@ -45,6 +59,6 @@ $('regForm').addEventListener('submit',async e=>{e.preventDefault();if(!$('conse
 const age=Number($('age').value),min=Number($('preferredAgeMin').value),max=Number($('preferredAgeMax').value);if(age<18||min<18||max<min){show('उम्र 18+ होनी चाहिए और पसंद की उम्र सही भरें।');return}
 const btn=e.submitter;btn.disabled=true;btn.textContent='कृपया रुकें...';
 try{const cred=await createUserWithEmailAndPassword(auth,$('email').value.trim(),$('password').value);const uid=cred.user.uid;
-const biradari=$('biradari').value==='अन्य बिरादरी'?$('biradariOther').value.trim():$('biradari').value;if(!biradari){show('कृपया बिरादरी चुनें या लिखें।');btn.disabled=false;btn.textContent='बायोडाटा जमा करें';return}const p={uid,biradari,name:$('name').value.trim(),email:$('email').value.trim(),phone:$('phone').value.trim(),gender:$('gender').value,lookingFor:$('lookingFor').value,age,city:$('city').value.trim(),education:$('education').value.trim(),occupation:$('occupation').value.trim(),maritalStatus:$('maritalStatus').value,preferredAgeMin:min,preferredAgeMax:max,preferredCity:$('preferredCity').value.trim(),about:$('about').value.trim(),photoData,status:'pending',createdAt:serverTimestamp(),updatedAt:serverTimestamp()};
+const biradari=$('biradari').value==='अन्य बिरादरी'?$('biradariOther').value.trim():$('biradari').value;if(!biradari){show('कृपया बिरादरी चुनें या लिखें।');btn.disabled=false;btn.textContent='बायोडाटा जमा करें';return}const p={uid,biradari,name:$('name').value.trim(),email:$('email').value.trim(),phone:$('phone').value.trim(),gender:$('gender').value,lookingFor:$('lookingFor').value,age,dob:$('dob').value,bloodGroup:$('bloodGroup').value,height:$('height').value.trim(),weight:$('weight').value.trim(),fatherName:$('fatherName').value.trim(),fatherOccupation:$('fatherOccupation').value.trim(),motherName:$('motherName').value.trim(),motherOccupation:$('motherOccupation').value.trim(),brothers:$('brothers').value,sisters:$('sisters').value,address:$('address').value.trim(),city:$('city').value.trim(),education:$('education').value.trim(),occupation:$('occupation').value.trim(),maritalStatus:$('maritalStatus').value,preferredAgeMin:min,preferredAgeMax:max,preferredCity:$('preferredCity').value.trim(),about:$('about').value.trim(),photoData,status:'pending',createdAt:serverTimestamp(),updatedAt:serverTimestamp()};
 await setDoc(doc(db,'profiles',uid),p);show('आपका बायोडाटा जमा हो गया है। एडमिन की मंजूरी के बाद आपकी प्रोफाइल दिखाई देगी। अब लॉगिन करें।');$('regForm').reset();$('preview').classList.add('hide');photoData='';}catch(err){show('बायोडाटा जमा नहीं हुआ: '+(err.code||err.message))}finally{btn.disabled=false;btn.textContent='बायोडाटा जमा करें'}});
 </script></body></html>
