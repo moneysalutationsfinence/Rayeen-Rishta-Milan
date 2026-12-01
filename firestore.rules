@@ -46,19 +46,26 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
-    // A member may submit their own ₹1,999 premium payment request.
+    // Publicly readable Premium fee; only Admin may change it.
+    match /siteSettings/{settingId} {
+      allow get: if settingId == 'premiumFee';
+      allow list: if false;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // A member may submit their own payment request for the current Admin-set fee.
     match /paymentRequests/{uid} {
       allow get: if isOwner(uid) || isAdmin();
       allow list: if isAdmin();
       allow create: if isOwner(uid)
         && request.resource.data.memberId == uid
         && request.resource.data.status == 'pending'
-        && request.resource.data.amount == 1999;
+        && request.resource.data.amount == get(/databases/$(database)/documents/siteSettings/premiumFee).data.amount;
       allow update: if isAdmin() || (isOwner(uid)
         && resource.data.status == 'rejected'
         && request.resource.data.memberId == uid
         && request.resource.data.status == 'pending'
-        && request.resource.data.amount == 1999);
+        && request.resource.data.amount == get(/databases/$(database)/documents/siteSettings/premiumFee).data.amount);
       allow delete: if isAdmin();
     }
 
