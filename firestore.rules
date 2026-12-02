@@ -46,6 +46,39 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
+    // Member-facing limited cards: available immediately after registration.
+    // Never store phone, email, address, DOB, family details, or private biography here.
+    match /memberCards/{uid} {
+      allow get, list: if signedIn();
+      allow create: if isOwner(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.status == 'active'
+        && request.resource.data.keys().hasOnly([
+          'uid','name','gender','lookingFor','age','city','education',
+          'occupation','biradari','photoData','status','createdAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'uid','name','gender','lookingFor','age','city','education',
+          'occupation','photoData','status'
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 70
+        && request.resource.data.gender in ['Bride','Groom']
+        && request.resource.data.lookingFor in ['Bride','Groom']
+        && request.resource.data.age is int
+        && request.resource.data.age >= 18
+        && request.resource.data.age <= 90
+        && request.resource.data.city is string
+        && request.resource.data.city.size() <= 100
+        && request.resource.data.education is string
+        && request.resource.data.education.size() <= 100
+        && request.resource.data.occupation is string
+        && request.resource.data.occupation.size() <= 100
+        && request.resource.data.photoData is string
+        && request.resource.data.photoData.size() <= 280000;
+      allow update, delete: if isAdmin();
+    }
+
     // Publicly readable Premium fee; only Admin may change it.
     match /siteSettings/{settingId} {
       allow get: if settingId == 'premiumFee';
