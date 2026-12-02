@@ -26,9 +26,9 @@ service cloud.firestore {
 
     // Full/private profile: only its owner and admins may read it.
     match /profiles/{uid} {
-      allow create: if isOwner(uid)
+      allow create: if isAdmin() || (isOwner(uid)
         && request.resource.data.uid == uid
-        && request.resource.data.status == 'pending';
+        && request.resource.data.status == 'pending');
       allow get: if isOwner(uid) || isAdmin();
       allow list: if isAdmin();
       allow update: if isAdmin() || (
