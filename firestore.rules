@@ -93,12 +93,12 @@ service cloud.firestore {
       allow create: if isOwner(uid)
         && request.resource.data.memberId == uid
         && request.resource.data.status == 'pending'
-        && request.resource.data.amount == get(/databases/$(database)/documents/siteSettings/premiumFee).data.amount;
+        && ((request.resource.data.planId == 'monthly' && request.resource.data.amount == 299 && request.resource.data.durationDays == 30) || (request.resource.data.planId == 'quarterly' && request.resource.data.amount == 699 && request.resource.data.durationDays == 90) || (request.resource.data.planId == 'halfyear' && request.resource.data.amount == 1199 && request.resource.data.durationDays == 180));
       allow update: if isAdmin() || (isOwner(uid)
         && resource.data.status == 'rejected'
         && request.resource.data.memberId == uid
         && request.resource.data.status == 'pending'
-        && request.resource.data.amount == get(/databases/$(database)/documents/siteSettings/premiumFee).data.amount);
+        && ((request.resource.data.planId == 'monthly' && request.resource.data.amount == 299 && request.resource.data.durationDays == 30) || (request.resource.data.planId == 'quarterly' && request.resource.data.amount == 699 && request.resource.data.durationDays == 90) || (request.resource.data.planId == 'halfyear' && request.resource.data.amount == 1199 && request.resource.data.durationDays == 180)));
       allow delete: if isAdmin();
     }
 
