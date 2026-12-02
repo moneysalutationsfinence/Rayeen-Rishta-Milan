@@ -1,33 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500">
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071d55"/><stop offset=".48" stop-color="#5a126e"/><stop offset="1" stop-color="#a10d40"/></linearGradient>
- <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff3a6"/><stop offset=".5" stop-color="#f7bd35"/><stop offset="1" stop-color="#fff0a0"/></linearGradient>
- <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff4e9b"/><stop offset="1" stop-color="#9b1c81"/></linearGradient>
- <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00bfa6"/><stop offset="1" stop-color="#087b91"/></linearGradient>
- <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#17082e" flood-opacity=".35"/></filter>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4b185f"/><stop offset=".52" stop-color="#a52b70"/><stop offset="1" stop-color="#e65c87"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff0bd"/><stop offset=".5" stop-color="#f5c66d"/><stop offset="1" stop-color="#fff0bd"/></linearGradient>
+ <filter id="sh"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#250d2d" flood-opacity=".35"/></filter>
 </defs>
-<rect width="1200" height="900" rx="34" fill="url(#bg)"/>
-<rect x="22" y="22" width="1156" height="856" rx="26" fill="none" stroke="url(#gold)" stroke-width="7"/>
-<g fill="none" stroke="#ffe8a2" stroke-width="3" opacity=".75"><path d="M60 130 Q150 35 240 130 Q150 225 60 130Z"/><path d="M960 130 Q1050 35 1140 130 Q1050 225 960 130Z"/><circle cx="150" cy="130" r="19"/><circle cx="1050" cy="130" r="19"/></g>
-<text x="600" y="95" text-anchor="middle" fill="#fff0b4" font-size="30" font-family="sans-serif">☪  निकाह एक पाक और पवित्र रिश्ता है  ☪</text>
-<text x="600" y="205" text-anchor="middle" textLength="1080" lengthAdjust="spacingAndGlyphs" fill="url(#gold)" stroke="#5b1b20" stroke-width="2" paint-order="stroke" font-size="60" font-weight="bold" font-family="sans-serif">Rayeen Rishta Milan Marriage Bureau</text>
-<rect x="180" y="235" width="840" height="68" rx="34" fill="url(#pink)" stroke="#ffe7a1" stroke-width="3" filter="url(#shadow)"/>
-<text x="600" y="280" text-anchor="middle" fill="white" font-size="36" font-weight="bold" font-family="sans-serif">मुस्लिम परिवारों के लिए मैरिज ब्यूरो</text>
-<text x="600" y="352" text-anchor="middle" fill="#fff4d6" font-size="34" font-weight="bold" font-family="sans-serif">सही रिश्ता • खुशहाल जिंदगी</text>
-<g filter="url(#shadow)">
- <rect x="62" y="400" width="330" height="225" rx="24" fill="#fff9e9"/>
- <rect x="435" y="400" width="330" height="225" rx="24" fill="url(#teal)"/>
- <rect x="808" y="400" width="330" height="225" rx="24" fill="#fff9e9"/>
+<rect width="1200" height="500" rx="30" fill="url(#bg)"/>
+<circle cx="1030" cy="90" r="190" fill="#fff" opacity=".06"/><circle cx="1050" cy="420" r="230" fill="#fff" opacity=".05"/>
+<rect x="18" y="18" width="1164" height="464" rx="22" fill="none" stroke="url(#gold)" stroke-width="6"/>
+<g fill="none" stroke="#ffe9b2" stroke-width="3" opacity=".75"><path d="M55 110 Q110 35 165 110 Q110 185 55 110Z"/><path d="M1035 390 Q1090 315 1145 390 Q1090 465 1035 390Z"/></g>
+<g transform="translate(820 105)" filter="url(#sh)">
+ <circle cx="100" cy="55" r="47" fill="#ffd7b9"/><path d="M54 50 Q45 -10 108 4 Q150 8 148 70 Q125 40 93 35 Q78 62 54 50" fill="#24142e"/>
+ <path d="M28 250 Q18 120 100 112 Q185 116 176 250Z" fill="#f6c96f"/>
+ <circle cx="245" cy="58" r="45" fill="#f4c6a8"/><path d="M201 57 Q185 -3 250 0 Q294 12 289 75 Q266 42 235 38 Q220 62 201 57" fill="#21142b"/>
+ <path d="M176 250 Q170 124 246 115 Q320 125 320 250Z" fill="#f9e9f1"/>
+ <path d="M120 145 Q160 120 190 150" fill="none" stroke="#fff1c2" stroke-width="9" stroke-linecap="round"/>
+ <path d="M170 20 C145 -5 112 18 170 65 C228 18 195 -5 170 20Z" fill="#e84d83"/>
 </g>
-<text x="227" y="452" text-anchor="middle" fill="#7b1745" font-size="31" font-weight="bold" font-family="sans-serif">हमारी सेवाएँ</text>
-<g fill="#342047" font-size="25" font-family="sans-serif"><text x="92" y="505">✓ बायोडाटा रजिस्ट्रेशन</text><text x="92" y="550">✓ रिश्ता परिचय सहायता</text><text x="92" y="595">✓ परिवार से संपर्क</text></g>
-<text x="600" y="452" text-anchor="middle" fill="#fff5d8" font-size="31" font-weight="bold" font-family="sans-serif">रजिस्ट्रेशन कैसे करें?</text>
-<g fill="white" font-size="25" font-family="sans-serif"><text x="470" y="505">1. फॉर्म भरें</text><text x="470" y="550">2. फोटो चुनें</text><text x="470" y="595">3. WhatsApp पर भेजें</text></g>
-<text x="973" y="452" text-anchor="middle" fill="#7b1745" font-size="31" font-weight="bold" font-family="sans-serif">ज़रूरी जानकारी</text>
-<g fill="#342047" font-size="24" font-family="sans-serif"><text x="840" y="505">☪ केवल मुस्लिम</text><text x="840" y="550">18 वर्ष या अधिक</text><text x="840" y="595">गोपनीयता का ध्यान</text></g>
-<rect x="95" y="665" width="1010" height="82" rx="24" fill="url(#gold)" filter="url(#shadow)"/>
-<text x="600" y="718" text-anchor="middle" fill="#42102c" font-size="43" font-weight="bold" font-family="sans-serif">कॉल / WhatsApp: 9305209636</text>
-<rect x="95" y="770" width="1010" height="78" rx="20" fill="#fff9e9" opacity=".98"/>
-<text x="600" y="802" text-anchor="middle" fill="#72183f" font-size="22" font-weight="bold" font-family="sans-serif">United Apartment, Near Hilali Masjid, 5th Floor, Flat No. 502</text>
-<text x="600" y="832" text-anchor="middle" fill="#72183f" font-size="22" font-weight="bold" font-family="sans-serif">Ghassiyari Mandi, Aminabad, Lucknow, U.P. – 226001</text>
+<text x="75" y="150" fill="#ffe8a8" font-family="Arial,sans-serif" font-size="28" font-weight="700" letter-spacing="4">TRUSTED MATRIMONIAL SERVICE</text>
+<text x="70" y="235" fill="#fff" font-family="Arial,sans-serif" font-size="68" font-weight="900" filter="url(#sh)">Rayeen Rishta Milan</text>
+<text x="78" y="295" fill="#ffe9f1" font-family="Arial,sans-serif" font-size="32" font-weight="700">Apne humsafar ki talaash yahan se shuru karein</text>
+<rect x="78" y="340" width="570" height="66" rx="33" fill="url(#gold)"/>
+<text x="363" y="383" text-anchor="middle" fill="#5c1b4e" font-family="Arial,sans-serif" font-size="25" font-weight="900">Marriage Bureau • Lucknow</text>
+<text x="80" y="450" fill="#fff0f6" font-family="Arial,sans-serif" font-size="20">Family Connections  •  Better Matches  •  New Beginnings</text>
 </svg>
