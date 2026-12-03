@@ -103,6 +103,20 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f4c5da;border-color:#
 #searchResults .card .match-actions .btn{font-size:14px;padding:10px 14px}
 @media(max-width:600px){#searchResults{grid-template-columns:1fr}}
 
+
+/* Combined colorful Admin and Member login cards */
+.login-portal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:900px;margin:24px auto 8px}
+.login-portal-card{padding:clamp(22px,4vw,32px);border-radius:22px;text-align:center;border:1px solid transparent;box-shadow:0 12px 28px #4b18301b;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:245px}
+.login-portal-card .login-icon{font-size:42px;margin-bottom:8px}
+.login-portal-card h3{font-size:clamp(22px,3vw,28px);margin:5px 0 10px}
+.login-portal-card p{line-height:1.65;margin:0 0 18px;max-width:340px}
+.login-portal-card.admin-card{background:linear-gradient(135deg,#f0e4ff,#d9c6ff);border-color:#c5a6f0;color:#44216e}
+.login-portal-card.member-card{background:linear-gradient(135deg,#ddf8eb,#c2efd9);border-color:#9fdbbd;color:#155c40}
+.login-portal-card .portal-btn{display:inline-block;padding:12px 24px;border-radius:30px;text-decoration:none;font-weight:850;color:white;box-shadow:0 5px 14px #321b2030}
+.admin-card .portal-btn{background:linear-gradient(110deg,#542080,#8b38bb)}
+.member-card .portal-btn{background:linear-gradient(110deg,#087d55,#20a66c)}
+.login-portal-card .register-link{display:inline-block;margin-top:13px;font-weight:800;color:#155c40}
+@media(max-width:600px){.login-portal-grid{grid-template-columns:1fr}.login-portal-card{min-height:220px}}
 </style>
 </head>
 <body>
@@ -188,17 +202,6 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f4c5da;border-color:#
       <div class="card"><h3>😊 Happy Families</h3><p>सम्मान और विश्वास के साथ रिश्ता परिचय।</p></div>
     </div>
   </section>
-  <section class="panel" id="register">
-    <h2 class="section-title">Member Registration &amp; Login</h2>
-    <p class="lead">अब अपनी प्रोफाइल, फोटो और जीवनसाथी की पसंद सुरक्षित सदस्य पोर्टल पर दर्ज करें। आपकी प्रोफाइल Admin की मंजूरी के बाद ही सीमित जानकारी के साथ मैचिंग में दिखाई जाएगी।</p>
-    <div class="actions"><a class="btn primary" href="register.html">नया सदस्य रजिस्ट्रेशन</a><a class="btn secondary" href="login.html">Member / Admin Login</a></div>
-    <p class="notice">मोबाइल नंबर, ईमेल और पूरा बायोडाटा निजी रहेगा। अन्य लॉगिन सदस्य केवल Admin द्वारा मंजूर सीमित प्रोफाइल देख सकेंगे।</p>
-  </section>
-  <section class="panel" id="member-login">
-    <h2 class="section-title">Member Login</h2>
-    <p class="lead">सुरक्षित Member Login से अपनी प्रोफाइल और मंजूर रिश्ते देखें।</p>
-    <div class="actions"><a class="btn primary" href="login.html">Member Login</a></div>
-  </section>
   <section class="panel" id="stories">
     <h2 class="section-title">Our Happy Clients</h2>
     <div class="story">“Rayeen Rishta Milan Marriage Bureau”<br><strong>मोहम्मद अली, लखनऊ (उदाहरण)</strong></div>
@@ -222,6 +225,26 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f4c5da;border-color:#
       <div class="contactbox"><h3>Address</h3><strong>United Apartment, Near Hilali Masjid, 5th Floor, Flat No. 502, Ghassiyari Mandi, Aminabad, Lucknow, Uttar Pradesh – 226001</strong></div>
     </div>
     <div class="actions"><a class="btn primary" href="tel:+919305209636">Call Now</a><a class="btn whatsapp" href="https://wa.me/919305209636" target="_blank" rel="noopener">WhatsApp Us</a></div>
+  </section>
+  <section class="panel" id="login-portal">
+    <h2 class="section-title">Login Portal – लॉगिन करें</h2>
+    <p class="lead">Admin और Members के लिए अलग सुरक्षित लॉगिन। नीचे अपना विकल्प चुनें।</p>
+    <div class="login-portal-grid">
+      <article class="login-portal-card admin-card">
+        <div class="login-icon" aria-hidden="true">🛡️</div>
+        <h3>Admin Login</h3>
+        <p>सदस्य प्रोफाइल की जाँच, मंजूरी और मैनेजमेंट के लिए Admin Portal खोलें।</p>
+        <a class="portal-btn" href="admin.html">Admin Login →</a>
+      </article>
+      <article class="login-portal-card member-card">
+        <div class="login-icon" aria-hidden="true">💍</div>
+        <h3>Member Login</h3>
+        <p>अपनी प्रोफाइल, पसंद और मंजूर रिश्ते देखने के लिए Member Portal खोलें।</p>
+        <a class="portal-btn" href="login.html">Member Login →</a>
+        <a class="register-link" href="register.html">नए सदस्य? रजिस्ट्रेशन करें</a>
+      </article>
+    </div>
+    <p class="notice">सदस्य की निजी जानकारी सुरक्षित रखें। Admin सुविधाएँ केवल अधिकृत Admin खाते के लिए हैं।</p>
   </section>
 </main>
 <footer class="footer">
