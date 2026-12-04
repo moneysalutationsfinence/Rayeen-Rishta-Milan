@@ -90,4 +90,22 @@ const btn=e.submitter;btn.disabled=true;btn.textContent='कृपया रु�
 try{const cred=await createUserWithEmailAndPassword(auth,$('email').value.trim(),$('password').value);const uid=cred.user.uid;
 const biradari=$('biradari').value==='अन्य बिरादरी'?$('biradariOther').value.trim():$('biradari').value;if(!biradari){show('कृपया बिरादरी चुनें या लिखें।');btn.disabled=false;btn.textContent='बायोडाटा जमा करें';return}const p={uid,biradari,name:$('name').value.trim(),email:$('email').value.trim(),phone:$('phone').value.trim(),gender:$('gender').value,lookingFor:$('lookingFor').value,age,dob:$('dob').value,bloodGroup:$('bloodGroup').value,height:$('height').value.trim(),weight:$('weight').value.trim(),fatherName:$('fatherName').value.trim(),fatherOccupation:$('fatherOccupation').value.trim(),motherName:$('motherName').value.trim(),motherOccupation:$('motherOccupation').value.trim(),brothers:$('brothers').value,sisters:$('sisters').value,address:$('address').value.trim(),city:$('city').value.trim(),education:$('education').value.trim(),occupation:$('occupation').value.trim(),maritalStatus:$('maritalStatus').value,preferredAgeMin:min,preferredAgeMax:max,preferredCity:$('preferredCity').value.trim(),about:$('about').value.trim(),photoData,status:'pending',createdAt:serverTimestamp(),updatedAt:serverTimestamp()};
 await setDoc(doc(db,'profiles',uid),p);await setDoc(doc(db,'memberCards',uid),{uid,name:p.name,gender:p.gender,lookingFor:p.lookingFor,age:p.age,city:p.city,education:p.education,occupation:p.occupation,biradari:p.biradari,photoData:p.photoData,status:'active',createdAt:serverTimestamp()});show('रजिस्ट्रेशन हो गया। आपकी सीमित जानकारी से Matching तुरंत शुरू होगी; पूरा बायोडाटा Admin की मंजूरी तक निजी रहेगा। Dashboard खुल रहा है...');$('regForm').reset();$('preview').classList.add('hide');photoData='';setTimeout(()=>location.href='member.html',1500);}catch(err){show('बायोडाटा जमा नहीं हुआ: '+(err.code||err.message))}finally{btn.disabled=false;btn.textContent='बायोडाटा जमा करें'}});
-</script></body></html>
+</script><style id="dark-theme-final-fix">
+:root{color-scheme:dark!important}
+html,body{min-height:100%;background:#061b19!important;background-image:linear-gradient(135deg,#062d24 0%,#081d38 55%,#25151b 100%)!important;color:#f8f1dc!important}
+body{background-attachment:fixed!important}
+header,.site-header,.topbar{background:linear-gradient(110deg,#06452f 0%,#0b3158 48%,#711e2b 78%,#98701a 100%)!important;color:#fff!important;border-bottom:3px solid #d6ad45!important}
+nav,.navbar{background:#071f2d!important;color:#f5d66b!important;border-bottom:1px solid #b58d35!important}
+nav a,.navbar a{color:#f5d66b!important}
+main,main>section,section,article,.panel,.card,.box,.container,.content,.form-box,.login-box,.dashboard,.profile-card,.plan,.payment-box,.search-box,.faq,details{background-color:#102b36!important;background-image:linear-gradient(145deg,#102b36,#10243a)!important;color:#f7f0dc!important;border-color:#9a7930!important}
+h1,h2,h3,h4,.title,.section-title,.price,.brand{color:#f3d15d!important}
+p,label,li,small,span,.muted,.hint{color:#e1dfd2}
+a{color:#f4d267!important}
+input,select,textarea{background:#071c2a!important;color:#fff7e2!important;border:1px solid #c19a3e!important}
+input::placeholder,textarea::placeholder{color:#c0bcae!important}
+button,.btn,.primary,[type=submit]{background:linear-gradient(110deg,#07513c,#123d68)!important;color:#fff!important;border:1px solid #e0bb4d!important}
+.btn.alt,.secondary,.danger{background:linear-gradient(110deg,#84232e,#9b7118)!important;color:#fff8df!important}
+footer,.footer{background:linear-gradient(110deg,#041c19,#081e3c 65%,#571923)!important;color:#ffedb3!important;border-top:2px solid #d6ad45!important}
+hr{border-color:#a88739!important}
+</style>
+</body></html>
