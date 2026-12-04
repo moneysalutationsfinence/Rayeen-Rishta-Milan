@@ -79,25 +79,26 @@ service cloud.firestore {
       allow update, delete: if isAdmin();
     }
 
-    // Publicly readable Premium fee; only Admin may change it.
+    // Premium plan prices are public to read; only Admin can change them.
     match /siteSettings/{settingId} {
-      allow get: if settingId == 'premiumFee';
+      allow get: if settingId in ['premiumFee','premiumPlans'];
       allow list: if false;
       allow create, update, delete: if isAdmin();
     }
 
-    // A member may submit their own payment request for the current Admin-set fee.
-    match /paymentRequests/{uid} {
-      allow get: if isOwner(uid) || isAdmin();
-      allow list: if isAdmin();
-      allow create: if isOwner(uid)
+    function validPremiumRequest(uid) {
+      return isOwner(uid)
         && isApprovedMember()
         && request.resource.data.memberId == uid
-        && request.resource.data.planId == 'annual'
-        && request.resource.data.planName == '1 साल Premium'
-        && request.resource.data.durationDays == 365
-        && exists(/databases/$(database)/documents/siteSettings/premiumFee)
-        && request.resource.data.amount == get(/databases/$(database)/documents/siteSettings/premiumFee).data.amount
+        && request.resource.data.planId in ['monthly','quarterly','halfyearly','annual']
+        && request.resource.data.planName is string
+        && request.resource.data.durationDays is int
+        && ((request.resource.data.planId == 'monthly' && request.resource.data.durationDays == 30)
+          || (request.resource.data.planId == 'quarterly' && request.resource.data.durationDays == 90)
+          || (request.resource.data.planId == 'halfyearly' && request.resource.data.durationDays == 180)
+          || (request.resource.data.planId == 'annual' && request.resource.data.durationDays == 365))
+        && exists(/databases/$(database)/documents/siteSettings/premiumPlans)
+        && request.resource.data.amount == get(/databases/$(database)/documents/siteSettings/premiumPlans).data.fees[request.resource.data.planId]
         && request.resource.data.amount is int
         && request.resource.data.amount >= 1
         && request.resource.data.transactionId is string
@@ -107,24 +108,14 @@ service cloud.firestore {
         && request.resource.data.payerName.size() >= 1
         && request.resource.data.payerName.size() <= 70
         && request.resource.data.status == 'pending';
-      allow update: if isAdmin() || (isOwner(uid)
-        && resource.data.status == 'rejected'
-        && isApprovedMember()
-        && request.resource.data.memberId == uid
-        && request.resource.data.planId == 'annual'
-        && request.resource.data.planName == '1 साल Premium'
-        && request.resource.data.durationDays == 365
-        && exists(/databases/$(database)/documents/siteSettings/premiumFee)
-        && request.resource.data.amount == get(/databases/$(database)/documents/siteSettings/premiumFee).data.amount
-        && request.resource.data.amount is int
-        && request.resource.data.amount >= 1
-        && request.resource.data.transactionId is string
-        && request.resource.data.transactionId.size() >= 6
-        && request.resource.data.transactionId.size() <= 80
-        && request.resource.data.payerName is string
-        && request.resource.data.payerName.size() >= 1
-        && request.resource.data.payerName.size() <= 70
-        && request.resource.data.status == 'pending');
+    }
+
+    // Members submit their own payment requests; Admin verifies and activates.
+    match /paymentRequests/{uid} {
+      allow get: if isOwner(uid) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if validPremiumRequest(uid);
+      allow update: if isAdmin() || (resource.data.status == 'rejected' && validPremiumRequest(uid));
       allow delete: if isAdmin();
     }
 
