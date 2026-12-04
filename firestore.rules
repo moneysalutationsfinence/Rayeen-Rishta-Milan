@@ -49,7 +49,10 @@ service cloud.firestore {
     // Member-facing limited cards: available immediately after registration.
     // Never store phone, email, address, DOB, family details, or private biography here.
     match /memberCards/{uid} {
-      allow get, list: if signedIn();
+      // Members may read only their own fallback card; admins may read any single card.
+      // Listing is disabled so pending member cards cannot be browsed by other members.
+      allow get: if isOwner(uid) || isAdmin();
+      allow list: if false;
       allow create: if isOwner(uid)
         && request.resource.data.uid == uid
         && request.resource.data.status == 'active'
