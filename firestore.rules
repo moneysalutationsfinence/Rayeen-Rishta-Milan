@@ -91,14 +91,40 @@ service cloud.firestore {
       allow get: if isOwner(uid) || isAdmin();
       allow list: if isAdmin();
       allow create: if isOwner(uid)
+        && isApprovedMember()
         && request.resource.data.memberId == uid
-        && request.resource.data.status == 'pending'
-        && ((request.resource.data.planId == 'monthly' && request.resource.data.amount == 299 && request.resource.data.durationDays == 30) || (request.resource.data.planId == 'quarterly' && request.resource.data.amount == 699 && request.resource.data.durationDays == 90) || (request.resource.data.planId == 'halfyear' && request.resource.data.amount == 1199 && request.resource.data.durationDays == 180));
+        && request.resource.data.planId == 'annual'
+        && request.resource.data.planName == '1 साल Premium'
+        && request.resource.data.durationDays == 365
+        && exists(/databases/$(database)/documents/siteSettings/premiumFee)
+        && request.resource.data.amount == get(/databases/$(database)/documents/siteSettings/premiumFee).data.amount
+        && request.resource.data.amount is int
+        && request.resource.data.amount >= 1
+        && request.resource.data.transactionId is string
+        && request.resource.data.transactionId.size() >= 6
+        && request.resource.data.transactionId.size() <= 80
+        && request.resource.data.payerName is string
+        && request.resource.data.payerName.size() >= 1
+        && request.resource.data.payerName.size() <= 70
+        && request.resource.data.status == 'pending';
       allow update: if isAdmin() || (isOwner(uid)
         && resource.data.status == 'rejected'
+        && isApprovedMember()
         && request.resource.data.memberId == uid
-        && request.resource.data.status == 'pending'
-        && ((request.resource.data.planId == 'monthly' && request.resource.data.amount == 299 && request.resource.data.durationDays == 30) || (request.resource.data.planId == 'quarterly' && request.resource.data.amount == 699 && request.resource.data.durationDays == 90) || (request.resource.data.planId == 'halfyear' && request.resource.data.amount == 1199 && request.resource.data.durationDays == 180)));
+        && request.resource.data.planId == 'annual'
+        && request.resource.data.planName == '1 साल Premium'
+        && request.resource.data.durationDays == 365
+        && exists(/databases/$(database)/documents/siteSettings/premiumFee)
+        && request.resource.data.amount == get(/databases/$(database)/documents/siteSettings/premiumFee).data.amount
+        && request.resource.data.amount is int
+        && request.resource.data.amount >= 1
+        && request.resource.data.transactionId is string
+        && request.resource.data.transactionId.size() >= 6
+        && request.resource.data.transactionId.size() <= 80
+        && request.resource.data.payerName is string
+        && request.resource.data.payerName.size() >= 1
+        && request.resource.data.payerName.size() <= 70
+        && request.resource.data.status == 'pending');
       allow delete: if isAdmin();
     }
 
