@@ -151,7 +151,7 @@ onAuthStateChanged(auth,async user=>{
    const cardSnap=await getDoc(doc(db,'memberCards',user.uid));
    if(cardSnap.exists()){
     const p=cardSnap.data();showProfile(p);
-    showMessage('mine','आपकी पूरी प्रोफाइल रिकॉर्ड में नहीं मिली। नीचे उपलब्ध सीमित जानकारी दिखाई गई है। कृपया Admin से संपर्क करें।');
+    const note=document.createElement('p');note.className='msg';note.textContent='आपकी पूरी प्रोफाइल रिकॉर्ड में नहीं मिली। नीचे उपलब्ध सीमित जानकारी दिखाई गई है। कृपया Admin से संपर्क करें।';$('mine').append(note);
    }else{
     $('mine').innerHTML='आपकी प्रोफाइल रिकॉर्ड में नहीं मिली। <a href="register.html">रजिस्ट्रेशन पेज देखें</a> या सहायता के लिए <a href="'+supportUrl+'" target="_blank" rel="noopener">WhatsApp पर संपर्क करें</a>।';
    }
