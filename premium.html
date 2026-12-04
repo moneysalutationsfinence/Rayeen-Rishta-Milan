@@ -52,4 +52,22 @@ document.querySelectorAll('[data-choose]').forEach(b=>b.onclick=()=>{selected=b.
 async function status(msg){$('status').style.display='block';$('status').textContent=msg}
 onAuthStateChanged(auth,async u=>{if(!u){location.href='login.html';return}current=u;try{const setting=await getDoc(doc(db,'siteSettings','premiumPlans'));if(setting.exists()){const f=setting.data().fees||{};Object.keys(fees).forEach(k=>{if(Number.isInteger(f[k])&&f[k]>0)fees[k]=f[k]})}render();const profile=await getDoc(doc(db,'profiles',u.uid));if(!profile.exists()||profile.data().status!=='approved'){$('payForm').style.display='none';await status('पहले आपकी प्रोफाइल Admin से मंजूर होनी चाहिए।');return}const data=profile.data();if(data.premiumUntil?.toMillis&&data.premiumUntil.toMillis()>Date.now()){$('payForm').style.display='none';await status('आपकी Premium Membership सक्रिय है। समाप्ति: '+data.premiumUntil.toDate().toLocaleDateString('hi-IN'));return}const req=await getDoc(doc(db,'paymentRequests',u.uid));if(req.exists()){const v=req.data();if(v.status==='pending'){$('payForm').style.display='none';await status('आपका भुगतान अनुरोध Admin की जाँच में है। पुष्टि के बाद Premium चालू होगा।');return}if(v.status==='rejected')await status('पिछला अनुरोध अस्वीकार हुआ। सही भुगतान के बाद नई जानकारी जमा करें।')}}catch(e){await status('स्थिति जाँची नहीं जा सकी: '+e.message)}});
 $('payForm').onsubmit=async e=>{e.preventDefault();if(!current)return;const btn=$('submit');btn.disabled=true;try{const setting=await getDoc(doc(db,'siteSettings','premiumPlans'));if(setting.exists()){const f=setting.data().fees||{};if(Number.isInteger(f[selected])&&f[selected]>0)fees[selected]=f[selected]}render();const profile=await getDoc(doc(db,'profiles',current.uid));if(!profile.exists()||profile.data().status!=='approved')throw new Error('Admin से मंजूर प्रोफाइल आवश्यक है।');const old=await getDoc(doc(db,'paymentRequests',current.uid));if(old.exists()&&old.data().status==='pending')throw new Error('आपका एक भुगतान अनुरोध पहले से जाँच में है।');const plan=plans[selected];await setDoc(doc(db,'paymentRequests',current.uid),{memberId:current.uid,planId:selected,planName:plan.name,durationDays:plan.days,amount:fees[selected],transactionId:$('txn').value.trim(),payerName:$('payer').value.trim(),status:'pending',createdAt:serverTimestamp()});await status('भुगतान की जानकारी Admin को भेज दी गई है। भुगतान प्राप्ति की पुष्टि के बाद Admin Premium चालू करेगा।');$('payForm').style.display='none'}catch(err){await status('जमा नहीं हुआ: '+err.message);btn.disabled=false}};
-</script></body></html>
+</script><style id="dark-theme-final-fix">
+:root{color-scheme:dark!important}
+html,body{min-height:100%;background:#061b19!important;background-image:linear-gradient(135deg,#062d24 0%,#081d38 55%,#25151b 100%)!important;color:#f8f1dc!important}
+body{background-attachment:fixed!important}
+header,.site-header,.topbar{background:linear-gradient(110deg,#06452f 0%,#0b3158 48%,#711e2b 78%,#98701a 100%)!important;color:#fff!important;border-bottom:3px solid #d6ad45!important}
+nav,.navbar{background:#071f2d!important;color:#f5d66b!important;border-bottom:1px solid #b58d35!important}
+nav a,.navbar a{color:#f5d66b!important}
+main,main>section,section,article,.panel,.card,.box,.container,.content,.form-box,.login-box,.dashboard,.profile-card,.plan,.payment-box,.search-box,.faq,details{background-color:#102b36!important;background-image:linear-gradient(145deg,#102b36,#10243a)!important;color:#f7f0dc!important;border-color:#9a7930!important}
+h1,h2,h3,h4,.title,.section-title,.price,.brand{color:#f3d15d!important}
+p,label,li,small,span,.muted,.hint{color:#e1dfd2}
+a{color:#f4d267!important}
+input,select,textarea{background:#071c2a!important;color:#fff7e2!important;border:1px solid #c19a3e!important}
+input::placeholder,textarea::placeholder{color:#c0bcae!important}
+button,.btn,.primary,[type=submit]{background:linear-gradient(110deg,#07513c,#123d68)!important;color:#fff!important;border:1px solid #e0bb4d!important}
+.btn.alt,.secondary,.danger{background:linear-gradient(110deg,#84232e,#9b7118)!important;color:#fff8df!important}
+footer,.footer{background:linear-gradient(110deg,#041c19,#081e3c 65%,#571923)!important;color:#ffedb3!important;border-top:2px solid #d6ad45!important}
+hr{border-color:#a88739!important}
+</style>
+</body></html>
