@@ -255,8 +255,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid #e0bd50!important;bord
     <div id="homeMatchList" class="cards"></div>
   </section>
   <section class="panel premium-teaser" id="premium">
-    <div><h2>Premium Membership</h2><p>साल भर के लिए Premium बनें। भुगतान की Admin पुष्टि के बाद पात्र सदस्यों के मोबाइल नंबर देखने की सुविधा मिलेगी। घर का पूरा पता निजी रहेगा।</p></div>
-    <div><div class="premium-price">₹1,999 / साल</div><a class="btn" href="premium.html">Premium देखें</a></div>
+    <div class="premium-intro"><h2>Premium Membership Plans</h2><p>अपनी सुविधा के अनुसार सदस्यता चुनें। भुगतान की Admin द्वारा पुष्टि और Premium सक्रिय होने के बाद पात्र सदस्य मंजूर प्रोफाइल के मोबाइल नंबर देख सकेंगे। घर का पूरा पता और निजी पारिवारिक जानकारी सुरक्षित रहेगी।</p></div>
+    <div class="premium-plan-list">
+      <div class="premium-plan"><strong>30 दिन</strong><b>₹599</b></div>
+      <div class="premium-plan"><strong>90 दिन</strong><b>₹1,500</b></div>
+      <div class="premium-plan"><strong>180 दिन</strong><b>₹2,100</b></div>
+      <div class="premium-plan"><strong>365 दिन</strong><b>₹3,999</b></div>
+    </div>
+    <div class="premium-plan-action"><a class="btn" href="premium.html">सभी Premium विवरण और भुगतान देखें</a></div>
   </section>
   <section class="panel" id="services">
     <h2 class="section-title">Our Services – हमारी सेवाएँ</h2>
@@ -409,6 +415,18 @@ onAuthStateChanged(auth,async user=>{
  }catch(e){statusBox.textContent='मैच लोड नहीं हुए: '+e.message+' कृपया Member Login करें।';}
 });
 </script>
+<style id="premium-plans-home">
+.premium-teaser{display:block!important}
+.premium-intro{text-align:center;max-width:850px;margin:0 auto 20px}
+.premium-plan-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px auto;max-width:900px}
+.premium-plan{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px;border:1px solid #d6ad45;border-radius:15px;background:linear-gradient(145deg,#102b36,#10243a);color:#f8f1dc;text-align:center}
+.premium-plan strong{color:#f3d15d;font-size:16px}
+.premium-plan b{color:#fff;font-size:27px}
+.premium-plan-action{text-align:center;margin-top:16px}
+.premium-plan-action .btn{display:inline-block}
+@media(max-width:700px){.premium-plan-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.premium-plan-list{grid-template-columns:1fr}}
+</style>
 <style id="dark-theme-final-fix">
 :root{color-scheme:dark!important}
 html,body{min-height:100%;background:#061b19!important;background-image:linear-gradient(135deg,#062d24 0%,#081d38 55%,#25151b 100%)!important;color:#f8f1dc!important}
