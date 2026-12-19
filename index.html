@@ -252,18 +252,18 @@ input:focus,select:focus,textarea:focus{outline:2px solid #e0bd50!important;bord
     <div id="searchStatus" class="notice" role="status">खोजने के लिए Member Login करें। केवल Admin द्वारा मंजूर प्रोफाइल दिखाई जाएँगी।</div><div id="searchResults" class="cards" aria-live="polite"></div>
   </section>
   <section class="panel" id="homeMatches">
-    <h2 class="section-title">आपके लिए रिश्ते – Automatic Matches</h2>
-    <p class="lead">लॉगिन करने के बाद आपकी प्रोफाइल के अनुसार उम्र, शहर, पेशा और शिक्षा से मिलते रिश्ते यहाँ दिखेंगे।</p>
+    <h2 class="section-title">आपके लिए Rayeen रिश्ते – Automatic Matching</h2>
+    <p class="lead">Member Login के बाद आपकी पसंद के अनुसार मंजूर Rayeen प्रोफाइल यहीं दिखेंगी। बिना Premium के केवल सीमित जानकारी; मोबाइल नंबर Premium सक्रिय होने पर ही मिलेगा।</p>
     <div id="homeMatchStatus" class="notice">आपकी सदस्यता जाँची जा रही है...</div>
     <div id="homeMatchList" class="cards"></div>
   </section>
   <section class="panel premium-teaser" id="premium">
-    <div class="premium-intro"><h2>Premium Membership Plans</h2><p>अपनी सुविधा के अनुसार सदस्यता चुनें। भुगतान की Admin द्वारा पुष्टि और Premium सक्रिय होने के बाद पात्र सदस्य मंजूर प्रोफाइल के मोबाइल नंबर देख सकेंगे। घर का पूरा पता और निजी पारिवारिक जानकारी सुरक्षित रहेगी।</p></div>
+    <div class="premium-intro"><h2>Premium Membership Plans</h2><p>Homepage पर मंजूर Rayeen रिश्तों की सीमित जानकारी देखें। पूरी संपर्क सुविधा केवल Premium फीस जमा होने और Admin की पुष्टि के बाद खुलेगी। घर का पूरा पता और निजी पारिवारिक जानकारी सुरक्षित रहेगी।</p></div>
     <div class="premium-plan-list">
-      <div class="premium-plan"><strong>30 दिन</strong><b>₹599</b></div>
-      <div class="premium-plan"><strong>90 दिन</strong><b>₹1,500</b></div>
-      <div class="premium-plan"><strong>180 दिन</strong><b>₹2,100</b></div>
-      <div class="premium-plan"><strong>365 दिन</strong><b>₹3,999</b></div>
+      <div class="premium-plan"><strong>30 दिन</strong><b id="homeFee30">लोड हो रहा है...</b></div>
+      <div class="premium-plan"><strong>90 दिन</strong><b id="homeFee90">लोड हो रहा है...</b></div>
+      <div class="premium-plan"><strong>180 दिन</strong><b id="homeFee180">लोड हो रहा है...</b></div>
+      <div class="premium-plan"><strong>365 दिन</strong><b id="homeFee365">लोड हो रहा है...</b></div>
     </div>
     <div class="premium-plan-action"><a class="btn" href="premium.html">सभी Premium विवरण और भुगतान देखें</a></div>
   </section>
@@ -394,18 +394,20 @@ searchForm.addEventListener('submit',async e=>{
 const statusBox=document.getElementById('homeMatchStatus'),list=document.getElementById('homeMatchList');
 function esc(v){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function photo(v){return typeof v==='string'&&v.startsWith('data:image/jpeg;base64,')?v:'';}
+ async function addPremiumContactButton(card,targetId,premiumActive){const b=document.createElement('button');b.type='button';b.className='btn secondary';b.textContent=premiumActive?'मोबाइल नंबर देखें':'पूरी संपर्क जानकारी के लिए Premium लें';b.addEventListener('click',async()=>{if(!premiumActive){location.href='premium.html';return;}b.disabled=true;try{const snap=await getDoc(doc(db,'premiumContacts',targetId));if(!snap.exists()||!snap.data().phone)throw new Error('इस प्रोफाइल का मोबाइल नंबर अभी उपलब्ध नहीं है।');b.textContent='मोबाइल: '+snap.data().phone;}catch(e){b.disabled=false;alert(e.message);}});card.append(b);}
 onAuthStateChanged(auth,async user=>{
  signedInUser=user||null;
  if(!user){statusBox.innerHTML='मैच देखने के लिए <a href="login.html"><b>Member Login</b></a> करें। आपकी निजी प्रोफाइल सार्वजनिक नहीं होगी।';return;}
  try{
   const admin=await getDoc(doc(db,'admins',user.uid));if(admin.exists()){statusBox.textContent='Admin लॉगिन है। सदस्य मैच देखने के लिए Member खाते से लॉगिन करें।';return;}
   const mine=await getDoc(doc(db,'profiles',user.uid));if(!mine.exists()){statusBox.textContent='आपकी प्रोफाइल नहीं मिली।';return;}
-  const p=mine.data();if(p.status!=='approved'){statusBox.textContent='आपकी प्रोफाइल Admin की मंजूरी की प्रतीक्षा में है।';return;}
+  const p=mine.data();if(String(p.biradari||'').trim().toLowerCase()!=='rayeen'||Number(p.age)<21){statusBox.textContent='यह Matching केवल Rayeen बिरादरी के 21+ सदस्यों के लिए है।';return;}if(p.status!=='approved'){statusBox.textContent='आपकी प्रोफाइल Admin की मंजूरी की प्रतीक्षा में है।';return;}
+   const premiumActive=!!(p.premiumUntil&&p.premiumUntil.toMillis&&p.premiumUntil.toMillis()>Date.now());
   statusBox.textContent='आपके लिए उपलब्ध मंजूर रिश्ते:';
   const snap=await getDocs(query(collection(db,'publicProfiles'),where('status','==','approved'))),matches=[];
   const norm=v=>String(v||'').trim().toLocaleLowerCase();
   const similarity=(a,b)=>{const x=norm(a),y=norm(b);if(!x||!y)return null;if(x===y)return 1;const xs=new Set(x.split(/\\s+/)),ys=new Set(y.split(/\\s+/));const n=[...xs].filter(t=>t.length>2&&ys.has(t)).length;return n? n/Math.max(xs.size,ys.size):0;};
-  snap.forEach(d=>{if(d.id===user.uid)return;const m=d.data();if(p.lookingFor&&m.gender!==p.lookingFor)return;if(m.lookingFor&&m.lookingFor!==p.gender)return;
+  snap.forEach(d=>{if(d.id===user.uid)return;const m=d.data();if(String(m.biradari||'').trim().toLowerCase()!=='rayeen'||Number(m.age)<21)return;if(p.lookingFor&&m.gender!==p.lookingFor)return;if(m.lookingFor&&m.lookingFor!==p.gender)return;
    const age=Number(m.age),myAge=Number(p.age),min=Number(p.preferredAgeMin||21),max=Number(p.preferredAgeMax||100),mmin=Number(m.preferredAgeMin||21),mmax=Number(m.preferredAgeMax||100);if(String(m.biradari||'').trim().toLowerCase()!=='rayeen'||age<21||age<min||age>max||myAge<mmin||myAge>mmax)return;
    const cityA=norm(p.preferredCity)||norm(p.city),cityB=norm(m.city),cityC=norm(m.preferredCity)||norm(p.city);
    const cityScores=[];if(cityA&&cityB)cityScores.push(cityA===cityB?1:0);if(cityC&&norm(p.city))cityScores.push(cityC===norm(p.city)?1:0);
@@ -414,7 +416,7 @@ onAuthStateChanged(auth,async user=>{
    matches.push({id:d.id,m,score:Math.round(earned/total*100)});
   });
   matches.sort((a,b)=>b.score-a.score);if(!matches.length){list.innerHTML='';statusBox.textContent='अभी आपकी उम्र और पसंद के अनुसार कोई मंजूर मैच उपलब्ध नहीं है।';return;}
-  list.innerHTML=matches.map(x=>'<article class="card">'+(photo(x.m.photoData)?'<img src="'+photo(x.m.photoData)+'" alt="Profile photo" style="width:100px;height:120px;object-fit:cover;border-radius:10px;float:right;margin-left:10px">':'')+'<h3>'+esc(x.m.name||'सदस्य')+'</h3><p>'+esc(x.m.age)+' वर्ष · '+esc(x.m.city||'')+'</p><p>'+esc(x.m.education||'')+' · '+esc(x.m.occupation||'')+'</p><p><b>Match: '+x.score+'%</b></p><div style="clear:both"></div><a class="btn primary" href="member.html">पूरा मैच देखें / Interest भेजें</a></article>').join('');
+  list.innerHTML='';matches.forEach(x=>{const card=document.createElement('article');card.className='card';card.innerHTML=(photo(x.m.photoData)?'<img src="'+photo(x.m.photoData)+'" alt="Profile photo" style="width:100px;height:120px;object-fit:cover;border-radius:10px;float:right;margin-left:10px">':'')+'<h3>'+esc(x.m.name||'सदस्य')+'</h3><p>'+esc(x.m.age)+' वर्ष · '+esc(x.m.city||'')+'</p><p>Rayeen (राईन)</p><p>'+esc(x.m.education||'')+' · '+esc(x.m.occupation||'')+'</p><p><b>Match: '+x.score+'%</b></p><p class="hint">सीमित प्रोफाइल जानकारी</p><div style="clear:both"></div><a class="btn primary" href="member.html">Interest भेजें</a>';list.append(card);addPremiumContactButton(card,x.id,premiumActive);});
  }catch(e){statusBox.textContent='मैच लोड नहीं हुए: '+e.message+' कृपया Member Login करें।';}
 });
 </script>
