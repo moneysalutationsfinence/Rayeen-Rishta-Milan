@@ -56,7 +56,7 @@ function showProfile(p){
  const photo=safePhoto(p.photoData);
  $('mine').innerHTML=(photo?'<img src="'+photo+'" alt="आपकी फोटो" style="width:112px;height:135px;object-fit:cover;border-radius:12px;float:right;margin:0 0 12px 12px;border:2px solid #e9b6ce">':'')+
  '<h3>व्यक्तिगत जानकारी</h3><b>नाम:</b> '+esc(p.name||'—')+
- '<br><b>बिरादरी:</b> '+esc(p.biradari||'—')+
+ '<br><b>समुदाय:</b> Rayeen (राईन)+
  '<br><b>उम्र:</b> '+esc(p.age||'—')+' वर्ष'+
  '<br><b>शिक्षा:</b> '+esc(p.education||'—')+
  '<br><b>पेशा:</b> '+esc(p.occupation||'—')+
@@ -71,7 +71,8 @@ function showMessage(id,message){$(id).textContent=message;}
 async function loadMatches(user,profile){
  const box=$('matches');
  box.textContent='मंजूर रिश्ते खोजे जा रहे हैं...';
- if(profile.status!=='approved'){
+ if(String(profile.biradari||'').trim().toLowerCase()!=='rayeen'||Number(profile.age)<21){box.textContent='यह Matching सेवा केवल Rayeen बिरादरी के 21+ सदस्यों के लिए है। कृपया Admin से अपनी जानकारी जाँच करवाएँ।';return;}
+  if(profile.status!=='approved'){
   box.textContent='आपकी प्रोफाइल Admin की मंजूरी की प्रतीक्षा में है। मंजूरी के बाद ही Approved Matches दिखेंगे।';
   return;
  }
@@ -81,7 +82,7 @@ async function loadMatches(user,profile){
   return;
  }
  const snap=await getDocs(query(collection(db,'publicProfiles'),where('status','==','approved')));
- const min=Number(profile.preferredAgeMin||18),max=Number(profile.preferredAgeMax||100);
+ const min=Number(profile.preferredAgeMin||21),max=Number(profile.preferredAgeMax||100);
  const norm=v=>String(v||'').trim().toLocaleLowerCase();
  const similarity=(a,b)=>{
   const x=norm(a),y=norm(b);if(!x||!y)return null;if(x===y)return 1;
@@ -93,9 +94,9 @@ async function loadMatches(user,profile){
  snap.forEach(d=>{
   if(d.id===user.uid)return;
   const m=d.data(),age=Number(m.age);
-  if(m.status!=='approved'||m.gender!==profile.lookingFor||m.lookingFor!==profile.gender)return;
+  if(m.status!=='approved'||String(m.biradari||'').trim().toLowerCase()!=='rayeen'||age<21||m.gender!==profile.lookingFor||m.lookingFor!==profile.gender)return;
   if(!Number.isFinite(age)||age<min||age>max)return;
-  const mmin=Number(m.preferredAgeMin||18),mmax=Number(m.preferredAgeMax||100);
+  const mmin=Number(m.preferredAgeMin||21),mmax=Number(m.preferredAgeMax||100);
   if(myAge<mmin||myAge>mmax)return;
   const cityA=norm(profile.preferredCity)||norm(profile.city),cityB=norm(m.city);
   const cityC=norm(m.preferredCity)||norm(profile.city);
@@ -119,7 +120,7 @@ async function loadMatches(user,profile){
   const photo=safePhoto(m.photoData);
   card.innerHTML=(photo?'<img src="'+photo+'" alt="Profile photo">':'')+
    '<b>'+esc(m.name||'सदस्य')+'</b><p>'+esc(m.age||'')+' वर्ष · '+esc(m.city||'')+'</p>'+
-   '<p>बिरादरी: '+esc(m.biradari||'—')+'</p><p>'+esc(m.education||'')+' · '+esc(m.occupation||'')+'</p>'+
+   '<p>समुदाय: Rayeen (राईन)</p><p>'+esc(m.education||'')+' · '+esc(m.occupation||'')+'</p>'+
    '<p><b>Match: '+item.score+'%</b></p><p class="muted">केवल Admin-approved सीमित जानकारी</p>';
   const interest=document.createElement('button');interest.className='btn';interest.type='button';interest.textContent='Interest भेजें';
   interest.addEventListener('click',async()=>{
