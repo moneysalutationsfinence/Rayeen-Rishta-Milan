@@ -11,7 +11,7 @@ textarea{min-height:90px}.btn{display:inline-block;border:0;border-radius:28px;p
 .btn.alt{background:#f7e5bd;color:#5d1420}.msg{padding:12px;border-radius:10px;background:#fff5e5;margin-top:12px;line-height:1.5}.card{border:1px solid #f0d5e3;border-radius:14px;padding:14px;margin:10px 0;background:#fffafd}
 .card img{width:100px;height:120px;object-fit:cover;border-radius:10px;float:right;margin-left:12px}.muted{color:#766779;font-size:14px}.hide{display:none}
 @media(max-width:600px){.grid{grid-template-columns:1fr}.panel{padding:16px}}
-</style><style id="dark-theme-2026">
+.rayeen-only-banner{margin:10px auto 16px;width:min(1120px,calc(100% - 24px));padding:11px 14px;text-align:center;border:1px solid #d7ad5c;border-radius:12px;background:linear-gradient(100deg,#fff2d5,#ffe4e9);color:#74172b;font-weight:900;letter-spacing:.2px;box-shadow:0 5px 16px #32101a18}.rayeen-only-banner small{display:block;font-weight:700;margin-top:3px;color:#60404a}</style><style id="dark-theme-2026">
 :root{color-scheme:dark;--deep-green:#062d24;--deep-blue:#081d38;--gold:#d6ad45;--yellow:#f3d35b;--dark-red:#641b25;--panel:#102b36;--panel2:#142f3d;--light:#f6f0dc;--muted-light:#c4c9c5}
 html,body{background:radial-gradient(ellipse at top left,#123e32 0%,transparent 42%),linear-gradient(135deg,#061b19 0%,#081d38 52%,#21191a 100%)!important;color:var(--light)!important}
 header{background:linear-gradient(115deg,#043b2d 0%,#092c50 48%,#6a1b25 78%,#8c6515 100%)!important;color:#fff!important;border-bottom:2px solid var(--gold)}
@@ -40,7 +40,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #e0bd50!important;bord
 .plan:nth-child(1) .choose{background:#086044!important}.plan:nth-child(2) .choose{background:#15599a!important}.plan:nth-child(3) .choose{background:#916b12!important}.plan:nth-child(4) .choose{background:#85232e!important}
 .selectedTag,.upi{color:#f3d15d!important}
 @media(max-width:760px){nav{background:#091f2d!important}}
-</style></head><body><header><h1>Rayeen Rishta Milan Marriage Bureau</h1><p>Member / Admin Login</p></header><main><section class="panel"><h2>ईमेल और पासवर्ड से Login</h2><form id="login"><label>ईमेल</label><input id="email" type="email" required><label>पासवर्ड</label><input id="password" type="password" required><button class="btn">Login</button><a class="btn alt" href="register.html">नया रजिस्ट्रेशन</a></form><div id="msg" class="msg hide"></div></section></main><script type="module">
+</style></head><body><header><h1>Rayeen Rishta Milan Marriage Bureau</h1><p>Member / Admin Login</p></header><div class="rayeen-only-banner">ONLY RAYEEN BIRADRI • केवल राईन बिरादरी के लिए<small>रजिस्ट्रेशन और Matching के लिए न्यूनतम आयु 21 वर्ष</small></div><main><section class="panel"><h2>ईमेल और पासवर्ड से Login</h2><form id="login"><label>ईमेल</label><input id="email" type="email" required><label>पासवर्ड</label><input id="password" type="password" required><button class="btn">Login</button><a class="btn alt" href="register.html">नया रजिस्ट्रेशन</a></form><div id="msg" class="msg hide"></div></section></main><script type="module">
 import {auth,db} from './firebase-config.js';
 import {signInWithEmailAndPassword} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import {doc,getDoc} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
