@@ -46,7 +46,7 @@ service cloud.firestore {
 
     // Public profile cards contain limited, non-contact information only.
     match /publicProfiles/{uid} {
-      allow get, list: if (isAdmin() || isApprovedMember()) && resource.data.status == 'approved' && resource.data.biradari == 'Rayeen';
+      allow get, list: if (isAdmin() || isApprovedMember()) && resource.data.status == 'approved' && resource.data.biradari == 'Rayeen' && resource.data.age is int && resource.data.age >= 21;
       allow create, update, delete: if isAdmin();
     }
 
