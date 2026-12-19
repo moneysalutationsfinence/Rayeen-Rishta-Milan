@@ -228,13 +228,13 @@ input:focus,select:focus,textarea:focus{outline:2px solid #e0bd50!important;bord
       <img src="assets/Rayeen Rishta Milan Matrimony Banner.png" alt="Rayeen Rishta Milan Matrimony Banner" class="hero-art">
     </div>
   </section>
-  <div class="quick-stats"><div><b>18+</b><span>केवल वयस्क सदस्य</span></div><div><b>100%</b><span>गोपनीयता प्राथमिकता</span></div><div><b>365 दिन</b><span>Premium सदस्यता</span></div></div>
+  <div class="quick-stats"><div><b>21+</b><span>न्यूनतम आयु</span></div><div><b>100%</b><span>गोपनीयता प्राथमिकता</span></div><div><b>365 दिन</b><span>Premium सदस्यता</span></div></div>
   <div class="trust">
     <div><span>✓</span>Verified Profiles*</div><div><span>♥</span>Trusted Service</div><div><span>🔒</span>Safe &amp; Secure</div><div><span>🤝</span>Personalized Match</div><div><span>👨‍👩‍👧</span>Family Support</div>
   </div>
   <section class="panel" id="about">
     <h2 class="section-title">About Us – हमारे बारे में</h2>
-    <p class="lead">Rayeen Rishta Milan में हमारा उद्देश्य मुस्लिम परिवारों को विवाह के लिए उपयुक्त परिचय उपलब्ध कराने में सहयोग देना है। हम सम्मान, गोपनीयता और परिवार की सहमति को प्राथमिकता देते हैं।</p>
+    <p class="lead">Rayeen Rishta Milan केवल Rayeen (राईन) बिरादरी के 21 वर्ष या उससे अधिक आयु के वयस्क सदस्यों के लिए वैवाहिक परिचय उपलब्ध कराता है। हम सम्मान, गोपनीयता और परिवार की सहमति को प्राथमिकता देते हैं।</p>
   </section>
   <section class="panel" id="search">
     <h2 class="section-title">⌕ Find Your Perfect Match</h2>
@@ -245,7 +245,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #e0bd50!important;bord
         <div class="field"><label for="sreligion">धर्म</label><select id="sreligion" required><option value="Muslim" selected>Muslim (मुस्लिम)</option></select></div>
         <div class="field"><label for="scity">City</label><input id="scity" placeholder="जैसे Lucknow" required></div>
         <div class="field"><label for="sbiradari">बिरादरी</label><input id="sbiradari" value="Rayeen" readonly aria-readonly="true"><span class="hint">यह वेबसाइट केवल Rayeen बिरादरी के लिए है।</span></div>
-        <div class="field"><label for="sage">Age Range</label><select id="sage" required><option value="">Select</option><option>18–25</option><option>26–30</option><option>31–35</option><option>36–40</option><option>40+</option></select></div>
+        <div class="field"><label for="sage">Age Range</label><select id="sage" required><option value="">Select</option><option>21–25</option><option>26–30</option><option>31–35</option><option>36–40</option><option>40+</option></select></div>
       </div>
       <div class="form-actions"><button class="btn primary" type="submit">🔎 वेबसाइट पर रिश्ते खोजें</button></div>
     </form>
@@ -351,7 +351,7 @@ const searchForm=document.getElementById('searchForm');
 const searchStatus=document.getElementById('searchStatus');
 const searchResults=document.getElementById('searchResults');
 function normText(v){return String(v||'').trim().toLocaleLowerCase().replace(/[()]/g,'').replace(/\\s+/g,' ');}
-function ageBounds(v){if(v==='18–25')return [18,25];if(v==='26–30')return [26,30];if(v==='31–35')return [31,35];if(v==='36–40')return [36,40];if(v==='40+')return [40,100];return [18,100];}
+function ageBounds(v){if(v==='21–25')return [21,25];if(v==='26–30')return [26,30];if(v==='31–35')return [31,35];if(v==='36–40')return [36,40];if(v==='40+')return [40,100];return [21,100];}
 function safePhoto(v){return typeof v==='string'&&v.startsWith('data:image/jpeg;base64,')?v:'';}
 searchForm.addEventListener('submit',async e=>{
  e.preventDefault();searchResults.innerHTML='';
@@ -361,7 +361,7 @@ searchForm.addEventListener('submit',async e=>{
   const admin=await getDoc(doc(db,'admins',signedInUser.uid));
   if(admin.exists()){searchStatus.textContent='Admin खाते से रिश्ते नहीं खोजे जा सकते। कृपया Member खाते से Login करें।';return;}
   const mine=await getDoc(doc(db,'profiles',signedInUser.uid));
-  if(!mine.exists()||mine.data().status!=='approved'){searchStatus.textContent='पहले अपनी Member प्रोफाइल पूरी करें और Admin की मंजूरी का इंतजार करें।';return;}
+  if(!mine.exists()||String(mine.data().biradari||'').trim().toLowerCase()!=='rayeen'||Number(mine.data().age)<21||mine.data().status!=='approved'){searchStatus.textContent='पहले अपनी Member प्रोफाइल पूरी करें और Admin की मंजूरी का इंतजार करें।';return;}
   const looking=document.getElementById('slooking').value;
   const city=normText(document.getElementById('scity').value);
   const biradari='rayeen';
@@ -372,11 +372,11 @@ searchForm.addEventListener('submit',async e=>{
   snap.forEach(d=>{
    if(d.id===signedInUser.uid)return;
    const p=d.data(),age=Number(p.age);
-   if(p.gender!==looking||!Number.isFinite(age)||age<minAge||age>maxAge)return;
+   if(String(p.biradari||'').trim().toLowerCase()!=='rayeen'||p.gender!==looking||!Number.isFinite(age)||age<21||age<minAge||age>maxAge)return;
    if(city&&normText(p.city)!==city)return;
    if(biradari&&normText(p.biradari)!==biradari)return;
    if(p.lookingFor&&p.lookingFor!==mineData.gender)return;
-   const preferredMin=Number(p.preferredAgeMin||18),preferredMax=Number(p.preferredAgeMax||100),myAge=Number(mineData.age);
+   const preferredMin=Number(p.preferredAgeMin||21),preferredMax=Number(p.preferredAgeMax||100),myAge=Number(mineData.age);
    if(myAge&& (myAge<preferredMin||myAge>preferredMax))return;
    found.push({id:d.id,p});
   });
@@ -385,7 +385,7 @@ searchForm.addEventListener('submit',async e=>{
   for(const item of found){
    const p=item.p,card=document.createElement('article');card.className='card';
    card.innerHTML=(safePhoto(p.photoData)?'<img src="'+safePhoto(p.photoData)+'" alt="प्रोफाइल फोटो">':'')+
-    '<h3>'+esc(p.name||'सदस्य')+'</h3><p>'+esc(String(p.age||''))+' वर्ष · '+esc(p.city||'')+'</p><p>'+esc(p.biradari||'')+'</p><p>'+esc(p.education||'')+' · '+esc(p.occupation||'')+'</p><p class="hint">Admin Approved Profile</p><div class="match-actions"><button class="btn primary" type="button">Interest भेजें</button></div>';
+    '<h3>'+esc(p.name||'सदस्य')+'</h3><p>'+esc(String(p.age||''))+' वर्ष · '+esc(p.city||'')+'</p><p>'+'Rayeen (राईन)'+'</p><p>'+esc(p.education||'')+' · '+esc(p.occupation||'')+'</p><p class="hint">Admin Approved Profile</p><div class="match-actions"><button class="btn primary" type="button">Interest भेजें</button></div>';
    card.querySelector('button').onclick=async()=>{const btn=card.querySelector('button');btn.disabled=true;try{await addDoc(collection(db,'interests'),{senderId:signedInUser.uid,receiverId:item.id,status:'pending',createdAt:serverTimestamp()});btn.textContent='Interest भेज दिया';}catch(err){btn.disabled=false;alert('Interest नहीं भेजा जा सका: '+err.message)}};
    searchResults.append(card);
   }
