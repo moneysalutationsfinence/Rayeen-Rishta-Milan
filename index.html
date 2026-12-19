@@ -367,7 +367,7 @@ searchForm.addEventListener('submit',async e=>{
   const biradari='rayeen';
   const [minAge,maxAge]=ageBounds(document.getElementById('sage').value);
   const mineData=mine.data();
-  const snap=await getDocs(query(collection(db,'publicProfiles'),where('status','==','approved')));
+  const snap=await getDocs(query(collection(db,'publicProfiles'),where('status','==','approved'),where('biradari','==','Rayeen'),where('age','>=',21)));
   const found=[];
   snap.forEach(d=>{
    if(d.id===signedInUser.uid)return;
@@ -404,7 +404,7 @@ onAuthStateChanged(auth,async user=>{
   const p=mine.data();if(String(p.biradari||'').trim().toLowerCase()!=='rayeen'||Number(p.age)<21){statusBox.textContent='यह Matching केवल Rayeen बिरादरी के 21+ सदस्यों के लिए है।';return;}if(p.status!=='approved'){statusBox.textContent='आपकी प्रोफाइल Admin की मंजूरी की प्रतीक्षा में है।';return;}
    const premiumActive=!!(p.premiumUntil&&p.premiumUntil.toMillis&&p.premiumUntil.toMillis()>Date.now());
   statusBox.textContent='आपके लिए उपलब्ध मंजूर रिश्ते:';
-  const snap=await getDocs(query(collection(db,'publicProfiles'),where('status','==','approved'))),matches=[];
+  const snap=await getDocs(query(collection(db,'publicProfiles'),where('status','==','approved'),where('biradari','==','Rayeen'),where('age','>=',21))),matches=[];
   const norm=v=>String(v||'').trim().toLocaleLowerCase();
   const similarity=(a,b)=>{const x=norm(a),y=norm(b);if(!x||!y)return null;if(x===y)return 1;const xs=new Set(x.split(/\\s+/)),ys=new Set(y.split(/\\s+/));const n=[...xs].filter(t=>t.length>2&&ys.has(t)).length;return n? n/Math.max(xs.size,ys.size):0;};
   snap.forEach(d=>{if(d.id===user.uid)return;const m=d.data();if(String(m.biradari||'').trim().toLowerCase()!=='rayeen'||Number(m.age)<21)return;if(p.lookingFor&&m.gender!==p.lookingFor)return;if(m.lookingFor&&m.lookingFor!==p.gender)return;
