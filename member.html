@@ -56,7 +56,7 @@ function showProfile(p){
  const photo=safePhoto(p.photoData);
  $('mine').innerHTML=(photo?'<img src="'+photo+'" alt="आपकी फोटो" style="width:112px;height:135px;object-fit:cover;border-radius:12px;float:right;margin:0 0 12px 12px;border:2px solid #e9b6ce">':'')+
  '<h3>व्यक्तिगत जानकारी</h3><b>नाम:</b> '+esc(p.name||'—')+
- '<br><b>समुदाय:</b> Rayeen (राईन)+
+ '<br><b>समुदाय:</b> Rayeen (राईन)'+
  '<br><b>उम्र:</b> '+esc(p.age||'—')+' वर्ष'+
  '<br><b>शिक्षा:</b> '+esc(p.education||'—')+
  '<br><b>पेशा:</b> '+esc(p.occupation||'—')+
