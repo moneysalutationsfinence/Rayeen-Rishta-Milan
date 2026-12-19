@@ -28,7 +28,9 @@ service cloud.firestore {
     match /profiles/{uid} {
       allow create: if isAdmin() || (isOwner(uid)
         && request.resource.data.uid == uid
-        && request.resource.data.status == 'pending');
+        && request.resource.data.status == 'pending'
+        && request.resource.data.biradari == 'Rayeen'
+        && request.resource.data.age is int && request.resource.data.age >= 21);
       allow get: if isOwner(uid) || isAdmin();
       allow list: if isAdmin();
       allow update: if isAdmin() || (
@@ -36,13 +38,15 @@ service cloud.firestore {
         && resource.data.status == 'pending'
         && request.resource.data.uid == resource.data.uid
         && request.resource.data.status == 'pending'
+        && request.resource.data.biradari == 'Rayeen'
+        && request.resource.data.age is int && request.resource.data.age >= 21
       );
       allow delete: if isAdmin();
     }
 
     // Public profile cards contain limited, non-contact information only.
     match /publicProfiles/{uid} {
-      allow get, list: if (isAdmin() || isApprovedMember()) && resource.data.status == 'approved';
+      allow get, list: if (isAdmin() || isApprovedMember()) && resource.data.status == 'approved' && resource.data.biradari == 'Rayeen';
       allow create, update, delete: if isAdmin();
     }
 
@@ -69,7 +73,7 @@ service cloud.firestore {
         && request.resource.data.gender in ['Bride','Groom']
         && request.resource.data.lookingFor in ['Bride','Groom']
         && request.resource.data.age is int
-        && request.resource.data.age >= 18
+        && request.resource.data.age >= 21
         && request.resource.data.age <= 90
         && request.resource.data.city is string
         && request.resource.data.city.size() <= 100
@@ -77,6 +81,7 @@ service cloud.firestore {
         && request.resource.data.education.size() <= 100
         && request.resource.data.occupation is string
         && request.resource.data.occupation.size() <= 100
+        && request.resource.data.biradari == 'Rayeen'
         && request.resource.data.photoData is string
         && request.resource.data.photoData.size() <= 280000;
       allow update, delete: if isAdmin();
