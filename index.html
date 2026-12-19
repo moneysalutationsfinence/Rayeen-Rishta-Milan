@@ -406,7 +406,7 @@ onAuthStateChanged(auth,async user=>{
   const norm=v=>String(v||'').trim().toLocaleLowerCase();
   const similarity=(a,b)=>{const x=norm(a),y=norm(b);if(!x||!y)return null;if(x===y)return 1;const xs=new Set(x.split(/\\s+/)),ys=new Set(y.split(/\\s+/));const n=[...xs].filter(t=>t.length>2&&ys.has(t)).length;return n? n/Math.max(xs.size,ys.size):0;};
   snap.forEach(d=>{if(d.id===user.uid)return;const m=d.data();if(p.lookingFor&&m.gender!==p.lookingFor)return;if(m.lookingFor&&m.lookingFor!==p.gender)return;
-   const age=Number(m.age),myAge=Number(p.age),min=Number(p.preferredAgeMin||18),max=Number(p.preferredAgeMax||100),mmin=Number(m.preferredAgeMin||18),mmax=Number(m.preferredAgeMax||100);if(age<min||age>max||myAge<mmin||myAge>mmax)return;
+   const age=Number(m.age),myAge=Number(p.age),min=Number(p.preferredAgeMin||21),max=Number(p.preferredAgeMax||100),mmin=Number(m.preferredAgeMin||21),mmax=Number(m.preferredAgeMax||100);if(String(m.biradari||'').trim().toLowerCase()!=='rayeen'||age<21||age<min||age>max||myAge<mmin||myAge>mmax)return;
    const cityA=norm(p.preferredCity)||norm(p.city),cityB=norm(m.city),cityC=norm(m.preferredCity)||norm(p.city);
    const cityScores=[];if(cityA&&cityB)cityScores.push(cityA===cityB?1:0);if(cityC&&norm(p.city))cityScores.push(cityC===norm(p.city)?1:0);
    const cityScore=cityScores.length?cityScores.reduce((a,b)=>a+b,0)/cityScores.length:null,job=similarity(p.occupation,m.occupation),edu=similarity(p.education,m.education);
