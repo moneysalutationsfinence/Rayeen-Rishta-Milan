@@ -81,7 +81,7 @@ async function loadMatches(user,profile){
   box.textContent='आपकी प्रोफाइल में उम्र या रिश्ता-पसंद की जानकारी अधूरी है। कृपया Admin से प्रोफाइल अपडेट करवाएँ।';
   return;
  }
- const snap=await getDocs(query(collection(db,'publicProfiles'),where('status','==','approved')));
+ const snap=await getDocs(query(collection(db,'publicProfiles'),where('status','==','approved'),where('biradari','==','Rayeen'),where('age','>=',21)));
  const min=Number(profile.preferredAgeMin||21),max=Number(profile.preferredAgeMax||100);
  const norm=v=>String(v||'').trim().toLocaleLowerCase();
  const similarity=(a,b)=>{
