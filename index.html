@@ -244,7 +244,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #e0bd50!important;bord
         <div class="field"><label for="slooking">Looking For</label><select id="slooking" required><option value="">Select</option><option>Bride</option><option>Groom</option></select></div>
         <div class="field"><label for="sreligion">धर्म</label><select id="sreligion" required><option value="Muslim" selected>Muslim (मुस्लिम)</option></select></div>
         <div class="field"><label for="scity">City</label><input id="scity" placeholder="जैसे Lucknow" required></div>
-        <div class="field"><label for="sbiradari">बिरादरी</label><select id="sbiradari" required><option value="">बिरादरी चुनें</option><option>सैयद (Syed)</option><option>शेख (Sheikh)</option><option>पठान (Pathan)</option><option>मुगल (Mughal)</option><option>अंसारी (Ansari)</option><option>कुरैशी (Qureshi)</option><option>सिद्दीकी (Siddiqui)</option><option>फारूकी (Farooqui)</option><option>उस्मानी (Usmani)</option><option>अब्बासी (Abbasi)</option><option>खान (Khan)</option><option>मलिक (Malik)</option><option>मिर्जा (Mirza)</option><option>सैफी (Saifi)</option><option>मंसूरी (Mansoori)</option><option>सलमानी (Salmani)</option><option>इदरीसी (Idrisi)</option><option>रायीन (Rayeen)</option><option>रंगरेज (Rangrez)</option><option>दर्जी (Darzi)</option><option>अन्य (Other)</option></select></div>
+        <div class="field"><label for="sbiradari">बिरादरी</label><input id="sbiradari" value="Rayeen" readonly aria-readonly="true"><span class="hint">यह वेबसाइट केवल Rayeen बिरादरी के लिए है।</span></div>
         <div class="field"><label for="sage">Age Range</label><select id="sage" required><option value="">Select</option><option>18–25</option><option>26–30</option><option>31–35</option><option>36–40</option><option>40+</option></select></div>
       </div>
       <div class="form-actions"><button class="btn primary" type="submit">🔎 वेबसाइट पर रिश्ते खोजें</button></div>
@@ -364,7 +364,7 @@ searchForm.addEventListener('submit',async e=>{
   if(!mine.exists()||mine.data().status!=='approved'){searchStatus.textContent='पहले अपनी Member प्रोफाइल पूरी करें और Admin की मंजूरी का इंतजार करें।';return;}
   const looking=document.getElementById('slooking').value;
   const city=normText(document.getElementById('scity').value);
-  const biradari=normText(document.getElementById('sbiradari').value);
+  const biradari='rayeen';
   const [minAge,maxAge]=ageBounds(document.getElementById('sage').value);
   const mineData=mine.data();
   const snap=await getDocs(query(collection(db,'publicProfiles'),where('status','==','approved')));
