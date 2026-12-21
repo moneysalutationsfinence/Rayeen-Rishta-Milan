@@ -51,7 +51,7 @@ $('logout').addEventListener('click',async()=>{try{await signOut(auth);location.
 $('refreshMatches').addEventListener('click',()=>{ $('matches').textContent='मैच फिर से लोड हो रहे हैं...'; location.reload(); });
 
 function esc(v){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
-function safePhoto(v){return typeof v==='string'&&v.startsWith('data:image/jpeg;base64,')&&/^[A-Za-z0-9+/=]+$/.test(v.slice(23))?v:'';}
+function safePhoto(v){return typeof v==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(v)&&/^[A-Za-z0-9+/=]+$/.test(v.slice(v.indexOf(',')+1))?v:'';}
 function showProfile(p){
  const photo=safePhoto(p.photoData);
  $('mine').innerHTML=(photo?'<img src="'+photo+'" alt="आपकी फोटो" style="width:112px;height:135px;object-fit:cover;border-radius:12px;float:right;margin:0 0 12px 12px;border:2px solid #e9b6ce">':'')+
@@ -84,6 +84,7 @@ async function loadMatches(user,profile){
  const snap=await getDocs(query(collection(db,'publicProfiles'),where('status','==','approved'),where('biradari','==','Rayeen'),where('age','>=',21)));
  const min=Number(profile.preferredAgeMin||21),max=Number(profile.preferredAgeMax||100);
  const norm=v=>String(v||'').trim().toLocaleLowerCase();
+ const normGender=v=>{const x=norm(v).replace(/[._-]/g,' ').replace(/\s+/g,' ');if(['groom','male','man','boy','लड़का','लड़का','वर','दूल्हा'].includes(x))return 'groom';if(['bride','female','woman','girl','लड़की','लड़की','वधू','दुल्हन'].includes(x))return 'bride';return x;};
  const similarity=(a,b)=>{
   const x=norm(a),y=norm(b);if(!x||!y)return null;if(x===y)return 1;
   const xs=new Set(x.split(/\s+/)),ys=new Set(y.split(/\s+/));
@@ -94,7 +95,7 @@ async function loadMatches(user,profile){
  snap.forEach(d=>{
   if(d.id===user.uid)return;
   const m=d.data(),age=Number(m.age);
-  if(m.status!=='approved'||String(m.biradari||'').trim().toLowerCase()!=='rayeen'||age<21||m.gender!==profile.lookingFor||m.lookingFor!==profile.gender)return;
+  if(m.status!=='approved'||String(m.biradari||'').trim().toLowerCase()!=='rayeen'||age<21||normGender(m.gender)!==normGender(profile.lookingFor)||normGender(m.lookingFor)!==normGender(profile.gender))return;
   if(!Number.isFinite(age)||age<min||age>max)return;
   const mmin=Number(m.preferredAgeMin||21),mmax=Number(m.preferredAgeMax||100);
   if(myAge<mmin||myAge>mmax)return;
