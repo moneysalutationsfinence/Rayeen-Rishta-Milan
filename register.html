@@ -40,12 +40,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid #e0bd50!important;bord
 .plan:nth-child(1) .choose{background:#086044!important}.plan:nth-child(2) .choose{background:#15599a!important}.plan:nth-child(3) .choose{background:#916b12!important}.plan:nth-child(4) .choose{background:#85232e!important}
 .selectedTag,.upi{color:#f3d15d!important}
 @media(max-width:760px){nav{background:#091f2d!important}}
-</style></head><body>
+</style><style id="mobile-email-input-fix">input,textarea,select{pointer-events:auto!important;-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default}input[inputmode="email"]{text-align:left;direction:ltr;ime-mode:disabled}</style></head><body>
 <header><h1>Rayeen Rishta Milan Marriage Bureau</h1><p>नया सदस्य रजिस्ट्रेशन</p></header><div class="rayeen-only-banner">ONLY RAYEEN BIRADRI • केवल राईन बिरादरी के लिए<small>रजिस्ट्रेशन और Matching के लिए न्यूनतम आयु 21 वर्ष</small></div><main>
 <section class="panel"><h2>अपना बायोडाटा भरें</h2><p class="muted">रजिस्ट्रेशन के बाद आपकी सीमित जानकारी (नाम, उम्र, शहर, शिक्षा, पेशा और फोटो) Matching के लिए लॉगिन सदस्यों को दिख सकती है। पूरा बायोडाटा, मोबाइल नंबर, पता और परिवार की जानकारी Admin की मंजूरी तक निजी रहेगी।</p>
 <form id="regForm"><div class="grid">
 <div><label>आपका पूरा नाम *</label><input id="name" required maxlength="70"></div>
-<div><label>ईमेल पता *</label><input id="email" type="email" required></div>
+<div><label>ईमेल पता *</label><input id="email" type="text" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" required></div>
 <div><label>पासवर्ड * (कम से कम 8 अक्षर)</label><input id="password" type="password" minlength="8" required></div>
 <div><label>मोबाइल नंबर *</label><input id="phone" type="tel" required maxlength="15"></div>
 <div><label>आप लड़के हैं या लड़की? *</label><select id="gender" required><option value="">चुनें</option><option value="Bride">लड़की</option><option value="Groom">लड़का</option></select></div>
