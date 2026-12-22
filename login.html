@@ -120,6 +120,21 @@ img{max-width:100%}
 .site-islamic-photo img{display:block;width:100%;max-height:190px;object-fit:cover;object-position:center 48%}
 @media(max-width:600px){.panel{border-radius:15px}.site-islamic-photo img{max-height:125px}}
 </style>
+
+<style id="rayeen-green-box-colors">
+/* Replace bright white content boxes with soft Islamic green */
+.panel,.card,.intro,.paybox,.plan,.shaadi-search,.shaadi-hero,
+.match-profile-card,.match-info-box,.faq-item,.story,.contact-card,
+.all-services-content,.service-card,.feature-card,.form-card,
+#adminGate,#services .card,#why-choose .card{
+ background:#eaf5eb!important;
+ border-color:#b7d4bd!important;
+ box-shadow:0 8px 22px rgba(6,70,50,.10)!important;
+}
+.panel .panel,.card .card{background:#f1f8f1!important}
+.msg,.note,.story,.rayeen-only-banner{background:#e1f0e3!important}
+h2,h3,.section-title{color:#075b43!important}
+</style>
 </head><body><header><h1>Rayeen Rishta Milan Marriage Bureau</h1><p>Member / Admin Login</p></header><div class="rayeen-only-banner">ONLY RAYEEN BIRADRI • केवल राईन बिरादरी के लिए<small>रजिस्ट्रेशन और Matching के लिए न्यूनतम आयु 21 वर्ष</small></div>
 <div class="site-islamic-photo"><img src="assets/Rayeen Rishta Milan Matrimony Banner.png" alt="Rayeen Rishta Milan – Islamic matrimonial service"></div><main><section class="panel"><h2>ईमेल और पासवर्ड से Login</h2><form id="login"><label>ईमेल</label><input id="email" class="email-entry" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" tabindex="0" placeholder="अपना ईमेल लिखें" required><label>पासवर्ड</label><input id="password" type="password" required><button class="btn">Login</button><a class="btn alt" href="register.html">नया रजिस्ट्रेशन</a></form><div id="msg" class="msg hide"></div></section></main><script type="module">
 import {auth,db} from './firebase-config.js';
