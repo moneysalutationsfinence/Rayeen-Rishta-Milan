@@ -34,6 +34,16 @@ td{background:#fffdf7!important;color:#263b31!important}
 hr{border-color:#dfd2ad!important}
 @media(max-width:760px){nav{background:#fffdf7!important}nav a{white-space:nowrap}}
 </style>
+<style id="rayeen-islamic-theme-contrast">
+body,main,.container{color:#20372f!important}
+h1,h2,h3,h4,.title,.section-title,.brand{color:#075b43!important}
+header .brand,header h1,header h2{color:#fff!important}
+header .tag,.topline a{color:#f8e8b5!important}
+p,label,li,small,.hint,.lead{color:#53675c!important}
+a{color:#08664a!important}
+.footer a,footer a,.footer p,footer p{color:#fff1c5!important}
+input,select,textarea{color:#20372f!important;background:#fff!important}
+</style>
 </head><body><header><h1>Rayeen Rishta Milan</h1><p>Admin — Boys और Girls PDF प्रोफाइल Import</p></header><div class="rayeen-only-banner">ONLY RAYEEN BIRADRI • केवल राईन बिरादरी के लिए<small>Matching के लिए न्यूनतम आयु 21 वर्ष</small></div><main><section class="panel"><h2>दोनों PDF का फोटो सहित बायोडाटा Import</h2><p class="note">तैयार JSON फाइल चुनें। Preview देखकर Import करें। Import सफल होने के बाद पुरानी केवल PDF-imported (legacy) प्रोफाइल हटेंगी। नए Registered Members, Premium और Payment रिकॉर्ड सुरक्षित रहेंगे।</p><p class="muted">फोटो सहित JSON फाइल निजी रखें। यह केवल Admin के लिए है।</p><input id="file" type="file" accept=".json,application/json"><div id="preview" class="muted" style="margin-top:12px">JSON फाइल चुनें।</div><button id="import" class="btn" disabled>Import करें और पुराना PDF डेटा बदलें</button><button id="repairPhotos" class="btn" disabled>केवल पुरानी फोटो वापस सेव करें</button><button id="deleteNoPhoto" class="btn" disabled>बिना फोटो वाली सभी प्रोफाइल हटाएँ</button><a class="btn" href="admin.html">Admin Panel</a><div id="result" class="note" style="display:none;margin-top:12px"></div></section></main>
 <script type="module">
 import {auth,db} from './firebase-config.js';
