@@ -95,7 +95,7 @@ async function loadMatches(user,profile){
  snap.forEach(d=>{
   if(d.id===user.uid)return;
   const m=d.data(),age=Number(m.age);
-  if(m.status!=='approved'||String(m.biradari||'').trim().toLowerCase()!=='rayeen'||age<21||age>60||normGender(m.gender)!==normGender(profile.lookingFor)||normGender(m.lookingFor)!==normGender(profile.gender))return;
+  if(m.status!=='approved'||String(m.biradari||'').trim().toLowerCase()!=='rayeen'||age<21||Math.abs(age-myAge)>15||normGender(m.gender)!==normGender(profile.lookingFor)||normGender(m.lookingFor)!==normGender(profile.gender))return;
   if(!Number.isFinite(age)||age<21)return;
   const mmin=Number(m.preferredAgeMin||21),mmax=Number(m.preferredAgeMax||100);
   const withinMyAgePreference=age>=min&&age<=max;
