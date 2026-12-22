@@ -75,6 +75,16 @@ td{background:#fffdf7!important;color:#263b31!important}
 hr{border-color:#dfd2ad!important}
 @media(max-width:760px){nav{background:#fffdf7!important}nav a{white-space:nowrap}}
 </style>
+<style id="rayeen-islamic-theme-contrast">
+body,main,.container{color:#20372f!important}
+h1,h2,h3,h4,.title,.section-title,.brand{color:#075b43!important}
+header .brand,header h1,header h2{color:#fff!important}
+header .tag,.topline a{color:#f8e8b5!important}
+p,label,li,small,.hint,.lead{color:#53675c!important}
+a{color:#08664a!important}
+.footer a,footer a,.footer p,footer p{color:#fff1c5!important}
+input,select,textarea{color:#20372f!important;background:#fff!important}
+</style>
 </head><body><header><h1>Rayeen Rishta Milan Marriage Bureau</h1><p>Member Dashboard</p></header><div class="rayeen-only-banner">ONLY RAYEEN BIRADRI • केवल राईन बिरादरी के लिए<small>रजिस्ट्रेशन और Matching के लिए न्यूनतम आयु 21 वर्ष</small></div><main><section class="panel"><button id="logout" class="btn alt" style="float:right">Logout</button><h2>मेरी प्रोफाइल</h2><div id="mine">लोड हो रहा है...</div></section><section class="panel"><h2>आपके लिए रिश्ते (Approved Matches)</h2><p class="muted">यहाँ केवल मंजूर प्रोफाइल की सीमित जानकारी दिखाई जाती है। पूरा बायोडाटा और संपर्क जानकारी निजी रहती है।</p><button id="refreshMatches" class="btn alt" type="button">मैच फिर से देखें</button><div id="matches">लोड हो रहा है...</div></section></main><script type="module">
 import {auth,db} from './firebase-config.js';
 import {onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
