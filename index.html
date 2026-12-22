@@ -461,7 +461,7 @@ onAuthStateChanged(auth,async user=>{
    matches.push({id:d.id,m,score:Math.round(earned/total*100),withinAgePreference:withinMyAgePreference&&withinTheirAgePreference});
   });
   matches.sort((a,b)=>b.score-a.score);if(!matches.length){list.innerHTML='';statusBox.textContent='अभी आपकी उम्र और पसंद के अनुसार कोई मंजूर मैच उपलब्ध नहीं है।';return;}
-  list.innerHTML='';matches.forEach(x=>{const card=document.createElement('article');card.className='card';card.innerHTML=(photo(x.m.photoData)?'<img src="'+photo(x.m.photoData)+'" alt="Profile photo" style="width:100px;height:120px;object-fit:cover;border-radius:10px;float:right;margin-left:10px">':'')+'<h3>'+esc(x.m.name||'सदस्य')+'</h3><p>'+esc(x.m.age)+' वर्ष · '+esc(x.m.city||'')+'</p><p>Rayeen (राईन)</p><p>'+esc(x.m.education||'')+' · '+esc(x.m.occupation||'')+'</p><p><b>Match: '+x.score+'%</b></p><p class="hint">'+(x.withinAgePreference?'दोनों की उम्र-पसंद के अनुसार':'उम्र-पसंद से बाहर — सुझाव के रूप में')+'</p><p class="hint">सीमित प्रोफाइल जानकारी</p><div style="clear:both"></div><a class="btn primary" href="member.html">Interest भेजें</a>';list.append(card);addPremiumContactButton(card,x.id,premiumActive);});
+  list.innerHTML='';matches.forEach(x=>{const card=document.createElement('article');card.className='card match-profile-card';card.innerHTML='<div class="match-profile-head">'+(photo(x.m.photoData)?'<img src="'+photo(x.m.photoData)+'" alt="Profile photo" class="match-profile-photo">':'')+'<div class="match-profile-name"><span class="match-profile-kicker">मंजूर रिश्ता प्रोफाइल</span><h3>'+esc(x.m.name||'सदस्य')+'</h3><p><b>Match: '+x.score+'%</b></p></div></div><section class="match-info-box"><h4>📋 बायोडाटा</h4><div class="match-info-grid"><div><span>उम्र</span><b>'+esc(x.m.age)+' वर्ष</b></div><div><span>शहर</span><b>'+esc(x.m.city||'उपलब्ध नहीं')+'</b></div><div><span>बिरादरी</span><b>Rayeen (राईन)</b></div><div><span>प्रोफाइल</span><b>'+esc(x.m.gender||'')+'</b></div></div></section><section class="match-info-box"><h4>🎓 शिक्षा एवं पेशा</h4><div class="match-info-grid"><div><span>शिक्षा</span><b>'+esc(x.m.education||'जानकारी उपलब्ध नहीं')+'</b></div><div><span>पेशा</span><b>'+esc(x.m.occupation||'जानकारी उपलब्ध नहीं')+'</b></div></div></section><p class="hint">'+(x.withinAgePreference?'दोनों की उम्र-पसंद के अनुसार':'उम्र-पसंद से बाहर — सुझाव के रूप में')+' · सीमित प्रोफाइल जानकारी</p><a class="btn primary" href="member.html">Interest भेजें</a>';list.append(card);addPremiumContactButton(card,x.id,premiumActive);});
  }catch(e){statusBox.textContent='मैच लोड नहीं हुए: '+e.message+' कृपया Member Login करें।';}
 });
 async function loadHomeFees(){try{const s=await getDoc(doc(db,'siteSettings','premiumPlans'));if(!s.exists())throw new Error('Premium फीस सेट नहीं है');const f=s.data().fees||{};for(const [id,key] of [['homeFee30','monthly'],['homeFee90','quarterly'],['homeFee180','halfyearly'],['homeFee365','annual']]){const el=document.getElementById(id);el.textContent=Number.isInteger(f[key])&&f[key]>0?'₹'+f[key].toLocaleString('en-IN'):'Admin से फीस सेट करें';}}catch(e){for(const id of ['homeFee30','homeFee90','homeFee180','homeFee365'])document.getElementById(id).textContent='फीस देखें';}}
@@ -496,6 +496,25 @@ button,.btn,.primary,[type=submit]{background:linear-gradient(110deg,#07513c,#12
 .btn.alt,.secondary,.danger{background:linear-gradient(110deg,#84232e,#9b7118)!important;color:#fff8df!important}
 footer,.footer{background:linear-gradient(110deg,#041c19,#081e3c 65%,#571923)!important;color:#ffedb3!important;border-top:2px solid #d6ad45!important}
 hr{border-color:#a88739!important}
+</style>
+<style id="home-match-biodata-boxes">
+#homeMatchList{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))!important;gap:18px!important;align-items:stretch}
+#homeMatchList .match-profile-card{display:flex!important;flex-direction:column!important;gap:12px!important;padding:16px!important;border:1px solid #c9a34b!important;border-radius:18px!important;background:linear-gradient(145deg,#102b36,#10243a)!important;box-shadow:0 9px 24px #0002!important;min-width:0}
+#homeMatchList .match-profile-head{display:flex;align-items:center;gap:14px;min-height:88px}
+#homeMatchList .match-profile-photo{width:86px;height:104px;object-fit:cover;border-radius:12px;border:2px solid #c9a34b;flex:0 0 auto}
+#homeMatchList .match-profile-name{min-width:0}
+#homeMatchList .match-profile-name h3{margin:4px 0;color:#f3d15d!important;overflow-wrap:anywhere}
+#homeMatchList .match-profile-kicker{font-size:12px;color:#f3d15d;letter-spacing:.3px}
+#homeMatchList .match-profile-name p{margin:5px 0;color:#fff!important}
+#homeMatchList .match-info-box{display:block!important;padding:12px!important;border:1px solid #c9a34b!important;border-radius:12px!important;background:#fdf9ec!important;color:#20372f!important}
+#homeMatchList .match-info-box h4{margin:0 0 10px!important;color:#075b43!important;font-size:15px!important}
+#homeMatchList .match-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#homeMatchList .match-info-grid>div{display:flex;flex-direction:column;gap:3px;padding:8px;border-radius:8px;background:#edf3e9;border:1px solid #d7e1d2;min-width:0}
+#homeMatchList .match-info-grid span{font-size:12px;color:#66766b}
+#homeMatchList .match-info-grid b{font-size:14px;color:#173e30;overflow-wrap:anywhere}
+#homeMatchList .match-profile-card>.hint{color:#f5e9c9!important;margin:0}
+#homeMatchList .match-profile-card>a.btn{align-self:flex-start}
+@media(max-width:380px){#homeMatchList .match-info-grid{grid-template-columns:1fr}}
 </style>
 </body>
 </html>
