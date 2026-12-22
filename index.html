@@ -461,7 +461,7 @@ onAuthStateChanged(auth,async user=>{
    matches.push({id:d.id,m,score:Math.round(earned/total*100),withinAgePreference:withinMyAgePreference&&withinTheirAgePreference});
   });
   matches.sort((a,b)=>b.score-a.score);if(!matches.length){list.innerHTML='';statusBox.textContent='अभी आपकी उम्र और पसंद के अनुसार कोई मंजूर मैच उपलब्ध नहीं है।';return;}
-  list.innerHTML='';matches.forEach(x=>{const card=document.createElement('article');card.className='card match-profile-card';card.innerHTML='<div class="match-profile-head">'+(photo(x.m.photoData)?'<img src="'+photo(x.m.photoData)+'" alt="Profile photo" class="match-profile-photo">':'')+'<div class="match-profile-name"><span class="match-profile-kicker">मंजूर रिश्ता प्रोफाइल</span><h3>'+esc(x.m.name||'सदस्य')+'</h3><p><b>Match: '+x.score+'%</b></p></div></div><section class="match-info-box"><h4>📋 बायोडाटा</h4><div class="match-info-grid"><div><span>उम्र</span><b>'+esc(x.m.age)+' वर्ष</b></div><div><span>शहर</span><b>'+esc(x.m.city||'उपलब्ध नहीं')+'</b></div><div><span>बिरादरी</span><b>Rayeen (राईन)</b></div><div><span>प्रोफाइल</span><b>'+esc(x.m.gender||'')+'</b></div></div></section><section class="match-info-box"><h4>🎓 शिक्षा एवं पेशा</h4><div class="match-info-grid"><div><span>शिक्षा</span><b>'+esc(x.m.education||'जानकारी उपलब्ध नहीं')+'</b></div><div><span>पेशा</span><b>'+esc(x.m.occupation||'जानकारी उपलब्ध नहीं')+'</b></div></div></section><p class="hint">'+(x.withinAgePreference?'दोनों की उम्र-पसंद के अनुसार':'उम्र-पसंद से बाहर — सुझाव के रूप में')+' · सीमित प्रोफाइल जानकारी</p><a class="btn primary" href="member.html">Interest भेजें</a>';list.append(card);addPremiumContactButton(card,x.id,premiumActive);});
+  list.innerHTML='';matches.forEach(x=>{const card=document.createElement('article');card.className='card match-profile-card';card.innerHTML='<details class="match-accordion"><summary class="match-accordion-summary"><span class="match-profile-head">'+(photo(x.m.photoData)?'<img src="'+photo(x.m.photoData)+'" alt="Profile photo" class="match-profile-photo">':'')+'<span class="match-profile-name"><span class="match-profile-kicker">मंजूर रिश्ता प्रोफाइल · खोलने के लिए टैप करें</span><h3>'+esc(x.m.name||'सदस्य')+'</h3><span class="match-score">Match: '+x.score+'%</span></span><span class="match-chevron" aria-hidden="true">⌄</span></span></summary><div class="match-profile-content"><section class="match-info-box"><h4>📋 बायोडाटा</h4><div class="match-info-grid"><div><span>उम्र</span><b>'+esc(x.m.age)+' वर्ष</b></div><div><span>शहर</span><b>'+esc(x.m.city||'उपलब्ध नहीं')+'</b></div><div><span>बिरादरी</span><b>Rayeen (राईन)</b></div><div><span>प्रोफाइल</span><b>'+esc(x.m.gender||'')+'</b></div></div></section><section class="match-info-box"><h4>🎓 शिक्षा एवं पेशा</h4><div class="match-info-grid"><div><span>शिक्षा</span><b>'+esc(x.m.education||'जानकारी उपलब्ध नहीं')+'</b></div><div><span>पेशा</span><b>'+esc(x.m.occupation||'जानकारी उपलब्ध नहीं')+'</b></div></div></section><p class="hint">'+(x.withinAgePreference?'दोनों की उम्र-पसंद के अनुसार':'उम्र-पसंद से बाहर — सुझाव के रूप में')+' · सीमित प्रोफाइल जानकारी</p><a class="btn primary" href="member.html">Interest भेजें</a></div></details>';list.append(card);const accordion=card.querySelector('.match-accordion');accordion.addEventListener('toggle',()=>{if(accordion.open)list.querySelectorAll('.match-accordion[open]').forEach(other=>{if(other!==accordion)other.open=false;});});addPremiumContactButton(card.querySelector('.match-profile-content'),x.id,premiumActive);});
  }catch(e){statusBox.textContent='मैच लोड नहीं हुए: '+e.message+' कृपया Member Login करें।';}
 });
 async function loadHomeFees(){try{const s=await getDoc(doc(db,'siteSettings','premiumPlans'));if(!s.exists())throw new Error('Premium फीस सेट नहीं है');const f=s.data().fees||{};for(const [id,key] of [['homeFee30','monthly'],['homeFee90','quarterly'],['homeFee180','halfyearly'],['homeFee365','annual']]){const el=document.getElementById(id);el.textContent=Number.isInteger(f[key])&&f[key]>0?'₹'+f[key].toLocaleString('en-IN'):'Admin से फीस सेट करें';}}catch(e){for(const id of ['homeFee30','homeFee90','homeFee180','homeFee365'])document.getElementById(id).textContent='फीस देखें';}}
@@ -515,6 +515,20 @@ hr{border-color:#a88739!important}
 #homeMatchList .match-profile-card>.hint{color:#f5e9c9!important;margin:0}
 #homeMatchList .match-profile-card>a.btn{align-self:flex-start}
 @media(max-width:380px){#homeMatchList .match-info-grid{grid-template-columns:1fr}}
+</style>
+
+<style id="home-match-accordion">
+#homeMatchList .match-accordion{display:block!important;background:transparent!important;color:inherit!important}
+#homeMatchList .match-accordion-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;cursor:pointer;padding:8px;border-radius:12px;min-height:82px;background:linear-gradient(135deg,#123b36,#17334a);border:1px solid #c9a34b;}
+#homeMatchList .match-accordion-summary::-webkit-details-marker{display:none}
+#homeMatchList .match-accordion-summary .match-profile-head{flex:1;min-width:0}
+#homeMatchList .match-profile-name h3{margin:4px 0!important}
+#homeMatchList .match-score{display:inline-block;color:#f3d15d;font-weight:800;font-size:14px}
+#homeMatchList .match-chevron{font-size:25px;color:#f3d15d;transition:transform .2s;flex:0 0 auto}
+#homeMatchList details[open] .match-chevron{transform:rotate(180deg)}
+#homeMatchList .match-profile-content{display:grid;gap:12px;padding-top:13px}
+#homeMatchList .match-profile-content>.btn{justify-self:start}
+@media(max-width:380px){#homeMatchList .match-accordion-summary{padding:6px;gap:6px}#homeMatchList .match-profile-photo{width:70px;height:86px}}
 </style>
 </body>
 </html>
